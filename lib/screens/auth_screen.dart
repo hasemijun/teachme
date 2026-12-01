@@ -118,6 +118,7 @@ class _AuthScreenState extends State<AuthScreen> {
                       TextField(
                         controller: _name,
                         textCapitalization: TextCapitalization.words,
+                        maxLength: AppDb.maxNameLength,
                         style: tt.bodyLarge,
                         decoration: field(s.t('Pangalan', 'Name')),
                       ),

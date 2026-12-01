@@ -4,7 +4,12 @@ name: Build Android APK
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
+
+# Least privilege: the build only needs to read the code.
+permissions:
+  contents: read
 
 jobs:
   apk:
@@ -20,25 +25,33 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
+          # Same Flutter as the committed pubspec.lock. When upgrading
+          # Flutter, change this and commit a fresh pubspec.lock together.
+          flutter-version: '3.47.9'
           cache: true
 
       # The repo only holds lib/, pubspec.yaml and tests. This creates the
       # android/ folder (existing files are left alone).
       - name: Generate Android project files
-        run: flutter create --platforms=android --project-name teachme --org com.teachme.app .
+        run: |
+          flutter create --no-pub --platforms=android --project-name teachme --org com.teachme.app .
+          # flutter create also rewrites some committed files (pubspec.lock);
+          # put every committed file back so only android/ is new.
+          git checkout -- .
 
-      - name: Set app name (TeachMe), app icon, and text-to-speech access
+      - name: Set app name, icon, text-to-speech access and security settings
         run: python3 tool/patch_android.py
 
-      - run: flutter pub get
+      # Install exactly the versions (and content hashes) in pubspec.lock;
+      # fails if a package changed or the lockfile is out of date.
+      - name: Install locked dependencies
+        run: flutter pub get --enforce-lockfile
 
-      - name: Content sanity test
+      - name: Tests (content, practice, login security, display size)
         run: flutter test
-        continue-on-error: true
 
       - name: Static analysis
         run: flutter analyze
-        continue-on-error: true
 
       - name: Build debug APK
         run: flutter build apk --debug

@@ -24,25 +24,31 @@ class _ProfileScreenState extends State<ProfileScreen> {
   late final TextEditingController _name =
       TextEditingController(text: _user.isGuest ? '' : _user.name);
   final _pin = TextEditingController();
+  final _currentPin = TextEditingController();
+  bool _busy = false;
 
   @override
   void dispose() {
     _name.dispose();
     _pin.dispose();
+    _currentPin.dispose();
     super.dispose();
   }
 
   Future<void> _save() async {
     final s = L.of(context);
+    setState(() => _busy = true);
     try {
       final wasGuest = _user.isGuest;
       final updated = wasGuest
           ? await AppDb.instance.convertGuest(_user, _name.text, _pin.text)
           : await AppDb.instance
-              .updateProfile(_user, name: _name.text, pin: _pin.text);
+              .updateProfile(_user,
+                  name: _name.text, pin: _pin.text, currentPin: _currentPin.text);
       if (!mounted) return;
       setState(() => _user = updated);
       _pin.clear();
+      _currentPin.clear();
       widget.onChanged(updated);
       showMessage(
         context,
@@ -55,6 +61,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
       );
     } on AuthException catch (e) {
       if (mounted) showMessage(context, s.pick(e.message));
+    } finally {
+      if (mounted) setState(() => _busy = false);
     }
   }
 
@@ -227,6 +235,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   TextField(
                     controller: _name,
                     textCapitalization: TextCapitalization.words,
+                    maxLength: AppDb.maxNameLength,
                     style: tt.bodyLarge,
                     decoration: field(s.t('Pangalan', 'Name')),
                   ),
@@ -247,9 +256,24 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             ),
                     ),
                   ),
+                  if (!guest) ...[
+                    const SizedBox(height: 12),
+                    TextField(
+                      controller: _currentPin,
+                      keyboardType: TextInputType.number,
+                      maxLength: 4,
+                      obscureText: true,
+                      inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                      style: tt.bodyLarge,
+                      decoration: field(s.t(
+                        'Kasalukuyang PIN (kung papalitan ang PIN)',
+                        'Current PIN (only to change the PIN)',
+                      )),
+                    ),
+                  ],
                   const SizedBox(height: 14),
                   FilledButton(
-                    onPressed: _save,
+                    onPressed: _busy ? null : _save,
                     child: Text(
                       guest
                           ? s.t('Gumawa ng Account', 'Create Account')

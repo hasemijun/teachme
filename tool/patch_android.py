@@ -6,6 +6,9 @@
    over Flutter's default icon.
 3. Text-to-speech: Android 11+ hides other apps unless they are declared,
    so flutter_tts needs a <queries> entry to find the speech engine.
+4. Security: no Android backup or device-to-device transfer of the app's
+   data (the database holds names and PIN hashes), and no unencrypted
+   network traffic. See SECURITY.md.
 
 Run from the project root after `flutter create --platforms=android .`
 It is safe to run more than once.
@@ -16,7 +19,8 @@ import shutil
 
 APP_NAME = "TeachMe"
 manifest = pathlib.Path("android/app/src/main/AndroidManifest.xml")
-icons = pathlib.Path("assets/icon/android/res")
+# Resource folders copied into the Android project.
+resource_roots = [pathlib.Path("assets/icon/android/res"), pathlib.Path("assets/android/res")]
 res = pathlib.Path("android/app/src/main/res")
 
 if not manifest.exists():
@@ -61,15 +65,30 @@ if "TTS_SERVICE" not in text:
             1,
         )
 
+# 4. security attributes on <application>
+SECURE_ATTRS = {
+    "android:allowBackup": "false",
+    "android:fullBackupContent": "false",
+    "android:dataExtractionRules": "@xml/data_extraction_rules",
+    "android:usesCleartextTraffic": "false",
+}
+for attr, value in SECURE_ATTRS.items():
+    pattern = re.escape(attr) + r'="[^"]*"'
+    if re.search(pattern, text):
+        text = re.sub(pattern, f'{attr}="{value}"', text, count=1)
+    else:
+        text = text.replace("<application", f'<application\n        {attr}="{value}"', 1)
+
 manifest.write_text(text, encoding="utf-8")
 
 copied = 0
-for f in icons.rglob("*"):
-    if f.is_file():
-        dest = res / f.relative_to(icons)
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(f, dest)
-        copied += 1
+for root in resource_roots:
+    for f in root.rglob("*"):
+        if f.is_file():
+            dest = res / f.relative_to(root)
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(f, dest)
+            copied += 1
 
-print(f"AndroidManifest.xml: label={APP_NAME}, icon, TTS query")
-print(f"Copied {copied} icon files into {res}")
+print(f"AndroidManifest.xml: label={APP_NAME}, icon, TTS query, no backup, no cleartext")
+print(f"Copied {copied} resource files into {res}")

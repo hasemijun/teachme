@@ -4,7 +4,6 @@
 /build/
 .flutter-plugins
 .flutter-plugins-dependencies
-pubspec.lock
 *.iml
 .idea/
 .vscode/
@@ -17,3 +16,10 @@ pubspec.lock
 /web/
 # OS
 .DS_Store
+# Secrets: signing keys and local config must never be committed
+key.properties
+*.jks
+*.keystore
+local.properties
+.env
+.env.*

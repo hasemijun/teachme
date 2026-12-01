@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1670" height="732" viewBox="0 0 1670 732">
-<rect width="1670" height="732" fill="#fff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1670" height="774" viewBox="0 0 1670 774">
+<rect width="1670" height="774" fill="#fff"/>
 <text x="40" y="58" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="30" font-weight="800" fill="#1f1d1b" text-anchor="start" >TeachMe Database</text>
-<text x="40" y="88" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="400" fill="#6b6158" text-anchor="start" >Entity-relationship diagram of the local SQLite database (teachme.db, schema version 3), accessed with the sqflite package</text>
+<text x="40" y="88" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="400" fill="#6b6158" text-anchor="start" >Entity-relationship diagram of the local SQLite database (teachme.db, schema version 4), accessed with the sqflite package</text>
 <line x1="40" y1="110" x2="1630" y2="110" stroke="#cdbcab" stroke-width="1.5"/>
 <g>
-<rect x="43" y="154" width="300" height="196" rx="12" fill="#000" opacity="0.06"/>
-<rect x="40" y="150" width="300" height="196" rx="12" fill="#fff" stroke="#cdbcab" stroke-width="1.5"/>
+<rect x="43" y="154" width="300" height="256" rx="12" fill="#000" opacity="0.06"/>
+<rect x="40" y="150" width="300" height="256" rx="12" fill="#fff" stroke="#cdbcab" stroke-width="1.5"/>
 <path d="M40,196 V162 a12,12 0 0 1 12,-12 H328 a12,12 0 0 1 12,12 V196 Z" fill="#4b607f"/>
 <text x="56" y="171" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="18" font-weight="800" fill="#fff" text-anchor="start" >users</text>
 <text x="56" y="188" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="500" fill="#e8d8c9" text-anchor="start" >Accounts and the guest profile</text>
@@ -17,12 +17,17 @@
 <text x="114" y="246.0" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="14.5" font-weight="500" fill="#1f1d1b" text-anchor="start" >name</text>
 <text x="326" y="246.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="500" fill="#6b6158" text-anchor="end" >TEXT · unique</text>
 <text x="114" y="276.0" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="14.5" font-weight="500" fill="#1f1d1b" text-anchor="start" >pin_hash</text>
-<text x="326" y="276.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="500" fill="#6b6158" text-anchor="end" >TEXT</text>
+<text x="326" y="276.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="500" fill="#6b6158" text-anchor="end" >TEXT (salted)</text>
 <rect x="41" y="286" width="298" height="30" fill="#faf6f2"/>
 <text x="114" y="306.0" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="14.5" font-weight="500" fill="#1f1d1b" text-anchor="start" >created_at</text>
 <text x="326" y="306.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="500" fill="#6b6158" text-anchor="end" >TEXT (date)</text>
 <text x="114" y="336.0" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="14.5" font-weight="500" fill="#1f1d1b" text-anchor="start" >is_guest</text>
 <text x="326" y="336.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="500" fill="#6b6158" text-anchor="end" >INTEGER (0/1)</text>
+<rect x="41" y="346" width="298" height="30" fill="#faf6f2"/>
+<text x="114" y="366.0" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="14.5" font-weight="500" fill="#1f1d1b" text-anchor="start" >failed_attempts</text>
+<text x="326" y="366.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="500" fill="#6b6158" text-anchor="end" >INTEGER</text>
+<text x="114" y="396.0" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="14.5" font-weight="500" fill="#1f1d1b" text-anchor="start" >locked_until</text>
+<text x="326" y="396.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="500" fill="#6b6158" text-anchor="end" >TEXT (date)</text>
 </g>
 <g>
 <rect x="473" y="154" width="300" height="256" rx="12" fill="#000" opacity="0.06"/>
@@ -111,18 +116,18 @@
 <text x="1616" y="396.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="500" fill="#6b6158" text-anchor="end" >INTEGER</text>
 </g>
 <g>
-<rect x="43" y="500" width="300" height="106" rx="12" fill="#000" opacity="0.06"/>
-<rect x="40" y="496" width="300" height="106" rx="12" fill="#fff" stroke="#cdbcab" stroke-width="1.5"/>
-<path d="M40,542 V508 a12,12 0 0 1 12,-12 H328 a12,12 0 0 1 12,12 V542 Z" fill="#4b607f"/>
-<text x="56" y="517" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="18" font-weight="800" fill="#fff" text-anchor="start" >app_state</text>
-<text x="56" y="534" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="500" fill="#e8d8c9" text-anchor="start" >Settings saved on the phone</text>
-<rect x="52" y="549" width="26" height="16" rx="4" fill="#f3701e"/>
-<text x="65" y="561" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="800" fill="#1f1d1b" text-anchor="middle" >PK</text>
-<text x="114" y="562.0" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="14.5" font-weight="700" fill="#1f1d1b" text-anchor="start" >key</text>
-<text x="326" y="562.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="500" fill="#6b6158" text-anchor="end" >TEXT</text>
-<path d="M41,572 H339 V590 a11,11 0 0 1 -11,11 H52 a11,11 0 0 1 -11,-11 Z" fill="#faf6f2"/>
-<text x="114" y="592.0" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="14.5" font-weight="500" fill="#1f1d1b" text-anchor="start" >value</text>
-<text x="326" y="592.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="500" fill="#6b6158" text-anchor="end" >TEXT</text>
+<rect x="43" y="560" width="300" height="106" rx="12" fill="#000" opacity="0.06"/>
+<rect x="40" y="556" width="300" height="106" rx="12" fill="#fff" stroke="#cdbcab" stroke-width="1.5"/>
+<path d="M40,602 V568 a12,12 0 0 1 12,-12 H328 a12,12 0 0 1 12,12 V602 Z" fill="#4b607f"/>
+<text x="56" y="577" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="18" font-weight="800" fill="#fff" text-anchor="start" >app_state</text>
+<text x="56" y="594" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="500" fill="#e8d8c9" text-anchor="start" >Settings saved on the phone</text>
+<rect x="52" y="609" width="26" height="16" rx="4" fill="#f3701e"/>
+<text x="65" y="621" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="800" fill="#1f1d1b" text-anchor="middle" >PK</text>
+<text x="114" y="622.0" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="14.5" font-weight="700" fill="#1f1d1b" text-anchor="start" >key</text>
+<text x="326" y="622.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="500" fill="#6b6158" text-anchor="end" >TEXT</text>
+<path d="M41,632 H339 V650 a11,11 0 0 1 -11,11 H52 a11,11 0 0 1 -11,-11 Z" fill="#faf6f2"/>
+<text x="114" y="652.0" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="14.5" font-weight="500" fill="#1f1d1b" text-anchor="start" >value</text>
+<text x="326" y="652.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="500" fill="#6b6158" text-anchor="end" >TEXT</text>
 </g>
 <path d="M340,211.0 H405.0 V211.0 H470" fill="none" stroke="#1f1d1b" stroke-width="2"/>
 <line x1="350" y1="203.0" x2="350" y2="219.0" stroke="#1f1d1b" stroke-width="2"/>
@@ -157,19 +162,19 @@
 <text x="1324" y="197.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#6b6158" text-anchor="end" >1</text>
 <rect x="1216.0" y="213.0" width="98.0" height="24" rx="12" fill="#fff" stroke="#cdbcab" stroke-width="1.2"/>
 <text x="1265.0" y="230.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#1f1d1b" text-anchor="middle" >belongs to</text>
-<path d="M140,496 V346" fill="none" stroke="#6b6158" stroke-width="2" stroke-dasharray="7 6"/>
-<polygon points="133,358 147,358 140,346" fill="#6b6158"/>
-<rect x="154" y="397.0" width="236" height="48" rx="10" fill="#fff" stroke="#cdbcab" stroke-width="1.2"/>
-<text x="166" y="417.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1f1d1b" text-anchor="start" >value of key &#x27;user_id&#x27;</text>
-<text x="166" y="435.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="500" fill="#6b6158" text-anchor="start" >= the logged-in user (logical link)</text>
-<rect x="370" y="496" width="330" height="128" rx="12" fill="#faf6f2" stroke="#cdbcab" stroke-width="1.2" stroke-dasharray="5 4"/>
-<text x="386" y="522" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="800" fill="#1f1d1b" text-anchor="start" >Keys stored in app_state</text>
-<text x="386" y="548" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="13" font-weight="700" fill="#1f1d1b" text-anchor="start" >user_id</text>
-<text x="520" y="548" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="500" fill="#6b6158" text-anchor="start" >id of the logged-in user</text>
-<text x="386" y="572" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="13" font-weight="700" fill="#1f1d1b" text-anchor="start" >lang</text>
-<text x="520" y="572" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="500" fill="#6b6158" text-anchor="start" >&#x27;fil&#x27; or &#x27;en&#x27; (language toggle)</text>
-<text x="386" y="596" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="13" font-weight="700" fill="#1f1d1b" text-anchor="start" >content_version</text>
-<text x="520" y="596" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="500" fill="#6b6158" text-anchor="start" >version of the lesson content</text>
+<path d="M140,556 V406" fill="none" stroke="#6b6158" stroke-width="2" stroke-dasharray="7 6"/>
+<polygon points="133,418 147,418 140,406" fill="#6b6158"/>
+<rect x="154" y="457.0" width="236" height="48" rx="10" fill="#fff" stroke="#cdbcab" stroke-width="1.2"/>
+<text x="166" y="477.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1f1d1b" text-anchor="start" >value of key &#x27;user_id&#x27;</text>
+<text x="166" y="495.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="500" fill="#6b6158" text-anchor="start" >= the logged-in user (logical link)</text>
+<rect x="370" y="556" width="330" height="128" rx="12" fill="#faf6f2" stroke="#cdbcab" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="386" y="582" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="800" fill="#1f1d1b" text-anchor="start" >Keys stored in app_state</text>
+<text x="386" y="608" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="13" font-weight="700" fill="#1f1d1b" text-anchor="start" >user_id</text>
+<text x="520" y="608" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="500" fill="#6b6158" text-anchor="start" >id of the logged-in user</text>
+<text x="386" y="632" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="13" font-weight="700" fill="#1f1d1b" text-anchor="start" >lang</text>
+<text x="520" y="632" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="500" fill="#6b6158" text-anchor="start" >&#x27;fil&#x27; or &#x27;en&#x27; (language toggle)</text>
+<text x="386" y="656" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="13" font-weight="700" fill="#1f1d1b" text-anchor="start" >content_version</text>
+<text x="520" y="656" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="500" fill="#6b6158" text-anchor="start" >version of the lesson content</text>
 <rect x="900" y="456" width="730" height="186" rx="12" fill="#fff" stroke="#cdbcab" stroke-width="1.2"/>
 <text x="918" y="484" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="800" fill="#1f1d1b" text-anchor="start" >Legend</text>
 <rect x="918" y="500" width="26" height="16" rx="4" fill="#f3701e"/>
@@ -195,5 +200,5 @@
 <line x1="1388" y1="578" x2="1388" y2="594" stroke="#1f1d1b" stroke-width="2"/>
 <text x="1420" y="591" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="500" fill="#1f1d1b" text-anchor="start" >1..*  one or many</text>
 <text x="918" y="624" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="500" fill="#6b6158" text-anchor="start" >steps holds each lesson&#x27;s walkthrough (both languages) as JSON; quiz_score/quiz_total hold the best practice score.</text>
-<text x="40" y="692" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="500" fill="#6b6158" text-anchor="start" >Note: the links are enforced by the app code (lib/db.dart); SQLite FOREIGN KEY constraints are not declared. Guest progress is deleted on logout.</text>
+<text x="40" y="734" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="500" fill="#6b6158" text-anchor="start" >Note: the links are enforced by the app code (lib/db.dart); SQLite FOREIGN KEY constraints are not declared. Guest progress is deleted on logout.</text>
 </svg>

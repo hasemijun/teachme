@@ -1,12 +1,14 @@
 import 'dart:convert';
+import 'dart:isolate';
 
-import 'package:crypto/crypto.dart';
+import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:path/path.dart' as p;
 import 'package:sqflite/sqflite.dart';
 
 import 'content.dart';
 import 'i18n.dart';
 import 'models.dart';
+import 'pin_hash.dart';
 
 /// A sign-in or profile problem, with the message in both languages.
 class AuthException implements Exception {
@@ -32,7 +34,7 @@ class AppDb {
     final path = p.join(await getDatabasesPath(), 'teachme.db');
     return openDatabase(
       path,
-      version: 3,
+      version: 4,
       onCreate: _onCreate,
       onUpgrade: _onUpgrade,
       onOpen: _onOpen,
@@ -46,7 +48,9 @@ class AppDb {
         name TEXT NOT NULL UNIQUE COLLATE NOCASE,
         pin_hash TEXT NOT NULL,
         created_at TEXT NOT NULL,
-        is_guest INTEGER NOT NULL DEFAULT 0
+        is_guest INTEGER NOT NULL DEFAULT 0,
+        failed_attempts INTEGER NOT NULL DEFAULT 0,
+        locked_until TEXT
       )''');
     await d.execute('''
       CREATE TABLE app_state(
@@ -88,6 +92,7 @@ class AppDb {
 
   /// Version 2: English text for lessons, and guest profiles.
   /// Version 3: practice on a pretend phone replaces the text quiz.
+  /// Version 4: salted PIN hashes and login lockout.
   /// Accounts and progress are kept; lessons are re-seeded by [_onOpen].
   Future<void> _onUpgrade(Database d, int oldVersion, int newVersion) async {
     if (oldVersion < 2) {
@@ -115,6 +120,13 @@ class AppDb {
         )''');
       await d.execute(
           'UPDATE progress SET quiz_score = NULL, quiz_total = NULL');
+    }
+    if (oldVersion < 4) {
+      // Login lockout. Old unsalted PIN hashes are upgraded to salted
+      // PBKDF2 at each user's next successful login (see [login]).
+      await d.execute('ALTER TABLE users '
+          'ADD COLUMN failed_attempts INTEGER NOT NULL DEFAULT 0');
+      await d.execute('ALTER TABLE users ADD COLUMN locked_until TEXT');
     }
   }
 
@@ -205,9 +217,83 @@ class AppDb {
 
   // ───────────── Accounts ─────────────
 
-  // Prototype only: a 4-digit PIN with an unsalted hash is NOT real security.
-  String _hash(String pin) =>
-      sha256.convert(utf8.encode('teachme|$pin')).toString();
+  /// PBKDF2 rounds for new PIN hashes. Tests lower it to run fast.
+  @visibleForTesting
+  static int pinIterations = PinHash.iterations;
+
+  /// Wrong PINs allowed before the account is locked for a while.
+  static const int maxPinAttempts = 5;
+
+  /// Hashing is slow on purpose, so it runs off the UI thread.
+  Future<String> _hash(String pin) {
+    final iter = pinIterations;
+    return Isolate.run(() => PinHash.hash(pin, iter: iter));
+  }
+
+  Future<bool> _verify(String pin, String stored) =>
+      Isolate.run(() => PinHash.verify(pin, stored));
+
+  /// Lock time after [failed] wrong PINs in a row: 1 minute at the 5th,
+  /// then doubling (2, 4, 8, 16) up to 30 minutes.
+  static Duration lockFor(int failed) {
+    if (failed < maxPinAttempts) return Duration.zero;
+    final minutes = 1 << (failed - maxPinAttempts).clamp(0, 5);
+    return Duration(minutes: minutes > 30 ? 30 : minutes);
+  }
+
+  static AuthException _locked(DateTime until) {
+    final mins = until.difference(DateTime.now()).inSeconds ~/ 60 + 1;
+    return AuthException(Tr(
+      'Masyadong maraming maling PIN. Subukan muli pagkatapos ng $mins minuto.',
+      'Too many wrong PINs. Try again in $mins minute${mins == 1 ? '' : 's'}.',
+    ));
+  }
+
+  static final _wrongLogin = AuthException(const Tr(
+    'Mali ang pangalan o PIN. Subukan muli.',
+    'Wrong name or PIN. Please try again.',
+  ));
+
+  /// Checks [pin] for an account, counting wrong tries and locking the
+  /// account after [maxPinAttempts]. Upgrades an old-style hash on success.
+  /// Throws [AuthException] when locked or wrong.
+  Future<void> _checkAccountPin(
+    Database d,
+    Map<String, Object?> row,
+    String pin, {
+    AuthException? wrong,
+  }) async {
+    final id = row['id'] as int;
+    final lockedUntil = DateTime.tryParse(row['locked_until'] as String? ?? '');
+    if (lockedUntil != null && lockedUntil.isAfter(DateTime.now())) {
+      throw _locked(lockedUntil);
+    }
+    final stored = row['pin_hash'] as String;
+    if (await _verify(pin, stored)) {
+      await d.update(
+        'users',
+        {
+          'failed_attempts': 0,
+          'locked_until': null,
+          if (PinHash.isLegacy(stored)) 'pin_hash': await _hash(pin),
+        },
+        where: 'id = ?',
+        whereArgs: [id],
+      );
+      return;
+    }
+    final failed = (row['failed_attempts'] as int? ?? 0) + 1;
+    final lock = lockFor(failed);
+    final until = lock == Duration.zero ? null : DateTime.now().add(lock);
+    await d.update(
+      'users',
+      {'failed_attempts': failed, 'locked_until': until?.toIso8601String()},
+      where: 'id = ?',
+      whereArgs: [id],
+    );
+    if (until != null) throw _locked(until);
+    throw wrong ?? _wrongLogin;
+  }
 
   void _checkPin(String pin) {
     if (!RegExp(r'^\d{4}$').hasMatch(pin)) {
@@ -255,11 +341,28 @@ class AppDb {
     ),
   );
 
+  static const int maxNameLength = 40;
+
   void _checkName(String n) {
     if (n.isEmpty) {
       throw AuthException(
         const Tr('Ilagay ang inyong pangalan.', 'Please enter your name.'),
       );
+    }
+    if (n.length > maxNameLength) {
+      throw AuthException(const Tr(
+        'Masyadong mahaba ang pangalan (hanggang 40 titik lang).',
+        'The name is too long (40 characters at most).',
+      ));
+    }
+    // No hidden control or formatting characters (newlines, tabs,
+    // right-to-left overrides) that could make two names look the same.
+    if (RegExp(r'[\u0000-\u001F\u007F-\u009F\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF]')
+        .hasMatch(n)) {
+      throw AuthException(const Tr(
+        'May hindi puwedeng titik sa pangalan.',
+        'The name has characters that are not allowed.',
+      ));
     }
     if (n.toLowerCase() == _guestName) throw _nameTaken;
   }
@@ -278,7 +381,7 @@ class AppDb {
     if (exists.isNotEmpty) throw _nameTaken;
     final id = await d.insert('users', {
       'name': n,
-      'pin_hash': _hash(pin),
+      'pin_hash': await _hash(pin),
       'created_at': DateTime.now().toIso8601String(),
     });
     await _setSession(id);
@@ -294,18 +397,22 @@ class AppDb {
       whereArgs: [n],
       limit: 1,
     );
-    if (rows.isEmpty || rows.first['pin_hash'] != _hash(pin)) {
-      throw AuthException(
-        const Tr(
-          'Mali ang pangalan o PIN. Subukan muli.',
-          'Wrong name or PIN. Please try again.',
-        ),
-      );
+    if (rows.isEmpty) {
+      // Same work and same message as a wrong PIN, so the reply does not
+      // reveal which names have accounts.
+      await _verify(pin, _dummyHash);
+      throw _wrongLogin;
     }
+    await _checkAccountPin(d, rows.first, pin);
     final u = _userFrom(rows.first);
     await _setSession(u.id);
     return u;
   }
+
+  /// A well-formed hash no PIN matches; checking it costs the same as a
+  /// real account, so unknown names take as long as wrong PINs.
+  static const String _dummyHash = r'pbkdf2-sha256$100000$'
+      r'AAAAAAAAAAAAAAAAAAAAAA==$AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=';
 
   /// Signs in with the guest profile (no name or PIN). There is at most one
   /// guest on the phone; a fresh one starts with no progress.
@@ -347,7 +454,7 @@ class AppDb {
     if (clash.isNotEmpty) throw _nameTaken;
     await d.update(
       'users',
-      {'name': n, 'pin_hash': _hash(pin), 'is_guest': 0},
+      {'name': n, 'pin_hash': await _hash(pin), 'is_guest': 0},
       where: 'id = ?',
       whereArgs: [guest.id],
     );
@@ -370,7 +477,15 @@ class AppDb {
     });
   }
 
-  Future<AppUser> updateProfile(AppUser u, {String? name, String? pin}) async {
+  /// Changes the name and/or PIN. A new PIN needs the current one
+  /// ([currentPin]), so someone holding an unlocked phone cannot take over
+  /// the account.
+  Future<AppUser> updateProfile(
+    AppUser u, {
+    String? name,
+    String? pin,
+    String? currentPin,
+  }) async {
     final d = await db;
     final values = <String, Object?>{};
     var newName = u.name;
@@ -389,7 +504,18 @@ class AppDb {
     }
     if (pin != null && pin.isNotEmpty) {
       _checkPin(pin);
-      values['pin_hash'] = _hash(pin);
+      final row = await d.query('users', where: 'id = ?', whereArgs: [u.id]);
+      if (row.isEmpty) throw _wrongLogin;
+      await _checkAccountPin(
+        d,
+        row.first,
+        currentPin ?? '',
+        wrong: AuthException(const Tr(
+          'Mali ang kasalukuyang PIN.',
+          'The current PIN is wrong.',
+        )),
+      );
+      values['pin_hash'] = await _hash(pin);
     }
     if (values.isNotEmpty) {
       await d.update('users', values, where: 'id = ?', whereArgs: [u.id]);

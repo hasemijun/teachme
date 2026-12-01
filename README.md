@@ -12,7 +12,7 @@ Minimal UI, local SQLite database, lessons in Filipino and English.
    - `lib/` (delete the generated `lib/` first, then copy the whole folder)
    - `test/` (all files)
    - `assets/` and `tool/` (app icon and the setup script)
-   - `pubspec.yaml`  
+   - `pubspec.yaml` and `pubspec.lock` (the exact, checked package versions)  
    (Or keep your generated `pubspec.yaml` and run
    `flutter pub add sqflite path flutter_tts crypto` instead.)
 3. **Set the app name, icon and text-to-speech access.** In the project
@@ -23,8 +23,10 @@ Minimal UI, local SQLite database, lessons in Filipino and English.
    ```
 
    This names the app **TeachMe** on the phone (Flutter would show
-   "teachme"), installs the TeachMe icon, and lets narration find the
-   phone's speech engine on Android 11+. Run it again whenever `android/`
+   "teachme"), installs the TeachMe icon, lets narration find the phone's
+   speech engine on Android 11+, and applies the security settings (no
+   Android backup of the app's data, no unencrypted traffic; see
+   [SECURITY.md](SECURITY.md)). Run it again whenever `android/`
    is re-created. Without Python, do it by hand: in
    `android/app/src/main/AndroidManifest.xml` set `android:label="TeachMe"`,
    copy the folders inside `assets/icon/android/res/` into
@@ -63,7 +65,7 @@ teachme-debug-apk**. If the run fails, the log shows the exact compile error.
 
 | Proposal feature | In this prototype |
 |---|---|
-| Register, login, profile | Name + 4-digit PIN, stored locally. Profile screen edits name/PIN, resets progress, logs out |
+| Register, login, profile | Name + 4-digit PIN, stored locally as a salted hash. The account locks for a while after 5 wrong PINs; changing the PIN needs the current one. Profile screen edits name/PIN, resets progress, logs out. See [SECURITY.md](SECURITY.md) |
 | Guest profile | “Magpatuloy bilang Bisita / Continue as Guest” on the login screen: no name or PIN. Progress is saved while signed in as guest, erased on logout (with a warning). The guest can create an account from the Profile screen and keep the progress |
 | Display size (UI scale) | Profile > “Laki ng Display / Display Size”: − / + buttons (60% to 130% in 5% steps) and an “Automatic” switch. Scales text, icons, spacing and buttons together. Automatic (the default) picks the size from the screen: **75% on phones**, 90% on small tablets (600 dp+), 100% on large tablets (840 dp+). The choice is remembered |
 | Language toggle | Filipino / English. Buttons on the login screen and Profile, and a language button in the top bar of the main screens. Lessons, practice, FAQ, messages and narration all switch; the choice is remembered |
@@ -129,13 +131,17 @@ Android 8+) are in `assets/icon/android/res/`. To change the icon, edit
   the user to another phone.
 - **Practice is on a pretend phone** inside the app, not on the phone's real
   apps; the lesson walkthroughs are icon-based, not screenshots or video.
-- The PIN is hashed but unsalted. Fine for a prototype, not real security.
+- **Security** is covered in [SECURITY.md](SECURITY.md), including its
+  honest limits (a 4-digit PIN is weak by nature; the database is not
+  encrypted).
 
 ## Upgrading from an earlier build
 
-The database is now version 3. On first launch the app rebuilds the lesson
-table (the old quiz questions are gone) and clears old quiz scores, which
-used a different scale. Accounts and lesson progress are kept.
+The database is now version 4. On first launch the app upgrades it in place,
+keeping accounts and lesson progress. Version 3 rebuilt the lesson table (the
+old quiz questions are gone) and cleared old quiz scores, which used a
+different scale. Version 4 added the login lockout. Old PINs keep working and
+are re-saved with the new salted hash at each user's next login.
 
 ## Editing lessons
 
