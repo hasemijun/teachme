@@ -9,22 +9,33 @@ Minimal UI, local SQLite database, lessons in Filipino and English.
    `teachme` (the name matters: the test imports `package:teachme/...`).
    Under Platforms, tick **Android only**.
 2. **Copy the files** from this folder into the new project, replacing what is there:
-   - `lib/` (delete the generated `lib/main.dart` first, then copy the whole folder)
-   - `test/widget_test.dart`
+   - `lib/` (delete the generated `lib/` first, then copy the whole folder)
+   - `test/` (all files)
+   - `assets/` and `tool/` (app icon and the setup script)
    - `pubspec.yaml`  
    (Or keep your generated `pubspec.yaml` and run
    `flutter pub add sqflite path flutter_tts crypto` instead.)
-3. **Allow text-to-speech on Android 11+.** Open
-   `android/app/src/main/AndroidManifest.xml`. The generated file already has a
-   `<queries>` block; add the TTS intent inside it (create the block above
-   `<application>` if it is missing):
+3. **Set the app name, icon and text-to-speech access.** In the project
+   folder run:
+
+   ```
+   python tool/patch_android.py
+   ```
+
+   This names the app **TeachMe** on the phone (Flutter would show
+   "teachme"), installs the TeachMe icon, and lets narration find the
+   phone's speech engine on Android 11+. Run it again whenever `android/`
+   is re-created. Without Python, do it by hand: in
+   `android/app/src/main/AndroidManifest.xml` set `android:label="TeachMe"`,
+   copy the folders inside `assets/icon/android/res/` into
+   `android/app/src/main/res/` (replace the existing files), and add the
+   TTS intent inside `<queries>`:
 
    ```xml
    <queries>
        <intent>
            <action android:name="android.intent.action.TTS_SERVICE" />
        </intent>
-       <!-- keep any intent entries that were already here -->
    </queries>
    ```
 4. Run `flutter pub get`, pick an emulator or a USB-connected Android phone, press Run.
@@ -44,7 +55,7 @@ You can also plug the phone in and press Run: that installs the app directly.
 
 **Without installing anything (GitHub Actions):** push this folder to a GitHub
 repository on the `main` branch. The workflow in `.github/workflows/build-apk.yml`
-creates the Android project, patches the manifest and builds the APK. Download
+creates the Android project, sets the app name and icon, and builds the APK. Download
 it from the repository's Actions tab: open the latest run, then **Artifacts >
 teachme-debug-apk**. If the run fails, the log shows the exact compile error.
 
@@ -98,6 +109,18 @@ rule in `autoScaleFor()`. Sizes above what fits are limited so the layout
 never gets narrower than 320 dp.
 
 Needs Flutter 3.27 or newer.
+
+## App icon
+
+![TeachMe icon](assets/icon/icon_512.png)
+
+An off-white phone with a check mark and an orange graduation cap, on the
+app's slate-blue background. The artwork is in `tool/make_icon.py`; the
+Android launcher files (all screen densities, plus the adaptive icon for
+Android 8+) are in `assets/icon/android/res/`. To change the icon, edit
+`tool/make_icon.py`, then run `python3 tool/make_icon.py assets/icon` and
+`node tool/render_icons.js assets/icon` (needs Playwright), then
+`python tool/patch_android.py`.
 
 ## Differences from the proposal
 

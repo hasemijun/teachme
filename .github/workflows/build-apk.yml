@@ -27,8 +27,8 @@ jobs:
       - name: Generate Android project files
         run: flutter create --platforms=android --project-name teachme --org com.teachme.app .
 
-      - name: Allow text-to-speech on Android 11+
-        run: python3 tool/patch_manifest.py
+      - name: Set app name (TeachMe), app icon, and text-to-speech access
+        run: python3 tool/patch_android.py
 
       - run: flutter pub get
 
