@@ -1,167 +1,104 @@
-# TeachMe (prototype)
+<p align="center">
+  <img src="assets/icon/icon_512.png" alt="TeachMe app icon" width="120">
+</p>
 
-Android-only Flutter prototype of the TeachMe app from the capstone proposal.
-Minimal UI, local SQLite database, lessons in Filipino and English.
+<h1 align="center">TeachMe</h1>
 
-## Run it in Android Studio
+<p align="center">
+  <b>Learn to use your smartphone, one step at a time.</b><br>
+  A gentle, bilingual Android app that teaches older Filipinos the basics of
+  their phone and how to stay safe from scams online.
+</p>
 
-1. **New project:** File > New > New Flutter Project > Flutter. Project name
-   `teachme` (the name matters: the test imports `package:teachme/...`).
-   Under Platforms, tick **Android only**.
-2. **Copy the files** from this folder into the new project, replacing what is there:
-   - `lib/` (delete the generated `lib/` first, then copy the whole folder)
-   - `test/` (all files)
-   - `assets/` and `tool/` (app icon and the setup script)
-   - `pubspec.yaml` and `pubspec.lock` (the exact, checked package versions)  
-   (Or keep your generated `pubspec.yaml` and run
-   `flutter pub add sqflite path flutter_tts crypto` instead.)
-3. **Set the app name, icon and text-to-speech access.** In the project
-   folder run:
+---
 
-   ```
-   python tool/patch_android.py
-   ```
+## What it is
 
-   This names the app **TeachMe** on the phone (Flutter would show
-   "teachme"), installs the TeachMe icon, lets narration find the phone's
-   speech engine on Android 11+, and applies the security settings (no
-   Android backup of the app's data, no unencrypted traffic; see
-   [SECURITY.md](SECURITY.md)). Run it again whenever `android/`
-   is re-created. Without Python, do it by hand: in
-   `android/app/src/main/AndroidManifest.xml` set `android:label="TeachMe"`,
-   copy the folders inside `assets/icon/android/res/` into
-   `android/app/src/main/res/` (replace the existing files), and add the
-   TTS intent inside `<queries>`:
+Many older adults get a smartphone from their family but are never really
+shown how to use it, and they are a favorite target of text and phone
+scams. TeachMe teaches them at their own pace, in **Filipino or English**,
+with large text, big buttons, spoken instructions and plenty of practice.
 
-   ```xml
-   <queries>
-       <intent>
-           <action android:name="android.intent.action.TTS_SERVICE" />
-       </intent>
-   </queries>
-   ```
-4. Run `flutter pub get`, pick an emulator or a USB-connected Android phone, press Run.
-5. Optional check: `flutter test` verifies the lesson content is well-formed.
+Nothing needs to be set up: no internet, no email and no real account are
+required. Everything stays on the phone.
 
-## Build an APK for testing
+## Lessons
 
-**On your computer** (after the setup above): in the project folder run
+**Phone basics**
+- Making and answering calls
+- Sending a text message
+- Taking a photo and finding it in the Gallery
+- Connecting to Wi-Fi
 
-```
-flutter build apk --debug
-```
+**Staying safe online**
+- Spotting fake messages
+- Suspicious links
+- Online ads and "too good to be true" offers
+- OTPs, passwords and fake account alerts
 
-The file is `build/app/outputs/flutter-apk/app-debug.apk`. Copy it to the phone
-(USB, Drive, Messenger) and open it; allow "install unknown apps" when asked.
-You can also plug the phone in and press Run: that installs the app directly.
+Each lesson is a short, step-by-step walkthrough with a picture for every
+step. Tap **Pakinggan / Listen** and the phone reads it aloud. Lessons
+remember where you stopped, so you can come back any time.
 
-**Without installing anything (GitHub Actions):** push this folder to a GitHub
-repository on the `main` branch. The workflow in `.github/workflows/build-apk.yml`
-creates the Android project, sets the app name and icon, and builds the APK. Download
-it from the repository's Actions tab: open the latest run, then **Artifacts >
-teachme-debug-apk**. If the run fails, the log shows the exact compile error.
+## Practice on a pretend phone
 
-## What is in the prototype
+<p align="center">
+  <img src="docs/practice-phone.png" alt="Practice screens on the pretend phone" width="820">
+</p>
 
-| Proposal feature | In this prototype |
-|---|---|
-| Register, login, profile | Name + 4-digit PIN, stored locally as a salted hash. The account locks for a while after 5 wrong PINs; changing the PIN needs the current one. Profile screen edits name/PIN, resets progress, logs out. See [SECURITY.md](SECURITY.md) |
-| Guest profile | “Magpatuloy bilang Bisita / Continue as Guest” on the login screen: no name or PIN. Progress is saved while signed in as guest, erased on logout (with a warning). The guest can create an account from the Profile screen and keep the progress |
-| Display size (UI scale) | Profile > “Laki ng Display / Display Size”: − / + buttons (60% to 130% in 5% steps) and an “Automatic” switch. Scales text, icons, spacing and buttons together. Automatic (the default) picks the size from the screen: **75% on phones**, 90% on small tablets (600 dp+), 100% on large tablets (840 dp+). The choice is remembered |
-| Language toggle | Filipino / English. Buttons on the login screen and Profile, and a language button in the top bar of the main screens. Lessons, practice, FAQ, messages and narration all switch; the choice is remembered |
-| Home screen | Greeting with date, orange summary card (percent done, practices done, average practice score), topic tabs, grid of lesson tiles; the lesson to continue is highlighted in blue |
-| Beginner lessons + online safety lessons | 2 modules, 8 lessons, 4-5 steps each, in Filipino and English |
-| Walkthroughs with replay / pause / repeat | Step-by-step screens with icons; Pakinggan / I-pause, back/next, "Ulitin mula sa simula" |
-| Audio narration | `flutter_tts`, in the selected language (Filipino or English voice if the phone has one) |
-| Hands-on practice (replaces the text quiz) | At the end of every lesson, “Magsanay sa Cellphone / Practice on the Phone” opens a **pretend phone inside the app**: home screen with widgets, app icons and the Back / Home / Recents buttons, plus working mock apps (Phone with keypad and calls, Messages with keyboard, Camera, Gallery, Settings > Wi-Fi, Internet, a fictional bank app). The learner follows 4 to 7 steps per lesson, e.g. dial a number and end the call, connect to Wi-Fi, report a scam text, refuse to read out an OTP. **Tulong / Hint** puts an orange ring on what to tap; wrong moves (tapping a scam link, paying for a “prize”) show a short explanation. Nothing real is called, texted or paid. Score = steps done without a hint or mistake; the best score is saved |
-| Progress tracking | Resume at last step, completed lessons, best practice score |
-| Help / FAQ | Expandable list |
+Instead of a written quiz, every lesson ends with **hands-on practice on a
+pretend phone inside the app**. It has a home screen, app icons, and the
+Back / Home / Recents buttons, just like a real phone. Learners really do
+the steps: dial a number and end the call, type and send a text, take a
+photo, connect to Wi-Fi, report a scam message, close a fake prize ad, and
+hang up on a caller asking for their OTP.
 
-## Look and feel
+- **Tulong / Hint** puts a glowing ring around what to tap next.
+- A wrong move, like tapping a scam link, gets a short, kind explanation
+  instead of a penalty screen.
+- **Nothing real happens.** No call is made, no text is sent and nothing is
+  paid. It is a safe place to make mistakes.
 
-The interface uses rounded tiles and a bottom navigation bar (Home, Progress,
-Help, Profile).
+The score counts the steps done without help, and the best score for each
+lesson is shown on the Progress screen.
 
-| Color | Hex | Used for |
-|---|---|---|
-| Off-white | `#e8d8c9` | Page background |
-| Slate blue | `#4b607f` | Main buttons, the lesson to continue, selected tab, correct answers |
-| Orange | `#f3701e` | Summary card, progress bars, finished badges, wrong answers |
+## Made for older eyes and hands
 
-All colors are in `lib/theme.dart`. Text on orange is always dark, because
-white on orange is too hard to read.
+<p align="center">
+  <img src="docs/display-size-75.png" alt="Home screen at 100% and 75%, the Display Size setting, and a lesson" width="820">
+</p>
 
-**The pretend phone** (`lib/practice/`) deliberately does *not* use this
-palette: it imitates a real phone (green to call, red to hang up) so what
-people practice looks like what they will see. It is generic: no brand
-logos, and the bank (“Bangko Bayan”), numbers and contacts are made up.
+- **Large text and buttons**, with a warm, calm color scheme
+- **Display size setting**: make everything bigger or smaller with − and +.
+  The default size is picked automatically for the phone's screen.
+- **Filipino and English**: switch any time with one tap. Lessons, practice,
+  help and spoken narration all follow.
+- **Spoken narration** for every step and practice instruction
+- **Help / FAQ** screen with simple answers
 
-| File | What it is |
-|---|---|
-| `practice/sim.dart` | State of the pretend phone; every tap reports an event such as `open:phone` or `msg:link:scam` |
-| `practice/sim_view.dart` | How the phone looks: home screen, apps, call screen, keyboard |
-| `practice/scenarios.dart` | The steps for each lesson: instruction, the event that completes it, hint target, mistakes |
-| `practice/session.dart` | Runs a scenario: checks steps, hints, mistakes, score |
-| `screens/practice_screen.dart` | The screen around it: instruction card, Hint, Listen, results |
+## Accounts, guests and privacy
 
-**Display size.** The whole interface is scaled in `lib/ui_scale.dart`
-(wired up through `MaterialApp.builder`). The screen designs use large
-sizes; on phones the app shows them at 75% by default. Change the automatic
-rule in `autoScaleFor()`. Sizes above what fits are limited so the layout
-never gets narrower than 320 dp.
+- Sign in with just a **name and a 4-digit PIN**, or tap **Continue as Guest**
+  to start right away without an account. A guest can turn their progress
+  into an account later.
+- Each person on a shared phone has their own progress.
+- **Private by design.** The app works fully offline and sends nothing
+  anywhere. Data is kept only on the phone, PINs are stored as salted
+  hashes, and the account locks for a while after repeated wrong PINs. See
+  [SECURITY.md](SECURITY.md).
 
-Needs Flutter 3.27 or newer.
+## Download
 
-## App icon
+Get the latest signed APK from the
+[**Releases**](../../releases/latest) page, open it on an Android phone
+(Android 7.0 or newer), and allow "install unknown apps" if asked.
 
-![TeachMe icon](assets/icon/icon_512.png)
+## About the project
 
-An off-white phone with a check mark and an orange graduation cap, on the
-app's slate-blue background. The artwork is in `tool/make_icon.py`; the
-Android launcher files (all screen densities, plus the adaptive icon for
-Android 8+) are in `assets/icon/android/res/`. To change the icon, edit
-`tool/make_icon.py`, then run `python3 tool/make_icon.py assets/icon` and
-`node tool/render_icons.js assets/icon` (needs Playwright), then
-`python tool/patch_android.py`.
+TeachMe is a capstone prototype built with Flutter for Android, with a local
+SQLite database. It is based on a proposal for a smartphone literacy app for
+older Filipino individuals.
 
-## Differences from the proposal
-
-- **Local database instead of Firebase.** Accounts, lessons and progress live in
-  SQLite on the phone, so no internet is needed and progress does **not** follow
-  the user to another phone.
-- **Practice is on a pretend phone** inside the app, not on the phone's real
-  apps; the lesson walkthroughs are icon-based, not screenshots or video.
-- **Security** is covered in [SECURITY.md](SECURITY.md), including its
-  honest limits (a 4-digit PIN is weak by nature; the database is not
-  encrypted).
-
-## Upgrading from an earlier build
-
-The database is now version 4. On first launch the app upgrades it in place,
-keeping accounts and lesson progress. Version 3 rebuilt the lesson table (the
-old quiz questions are gone) and cleared old quiz scores, which used a
-different scale. Version 4 added the login lockout. Old PINs keep working and
-are re-saved with the new salted hash at each user's next login.
-
-## Editing lessons
-
-Lesson walkthroughs are in `lib/content.dart`. Each step has a `fil:` and
-an `en:` version; fill in both. After editing, increase `kContentVersion`;
-the app re-seeds the lessons on next launch and keeps accounts and progress.
-Screen text is written next to where it is used as `s.t('Filipino', 'English')`.
-
-Each lesson's practice is in `lib/practice/scenarios.dart`, keyed by lesson
-id. A step names the event that completes it (e.g. `dial:09171234567`), what
-to highlight for a hint, and any wrong moves with their explanation. A new
-lesson needs a scenario too: `flutter test` checks that every lesson has one,
-and `test/practice_test.dart` plays each practice from start to finish.
-
-## Filipino and English voices
-
-English narration uses the phone's English voice (installed on almost every
-Android phone).
-
-Narration needs a Filipino voice on the phone: Settings > System > Languages >
-Text-to-speech output > Google Text-to-speech Engine > install **Filipino**. If
-none is installed, the default voice reads the text, and the "Pakinggan"
-walkthrough still advances on a timer.
+- [Developer guide](docs/DEVELOPMENT.md): building, testing, editing lessons
+- [Security](SECURITY.md): what is protected and the honest limits
+- [Database diagram](docs/database-erd.png) ([Word version](docs/TeachMe-Database-ERD.docx))

@@ -4,7 +4,7 @@ The icon: an off-white phone with a check mark on its screen and an orange
 graduation cap on top, on the app's slate-blue background.
 
 Run:  python3 tool/make_icon.py assets/icon
-Then render the PNGs with tool/render_icons.js (see README, "App icon").
+Then render the PNGs with tool/render_icons.js (see docs/DEVELOPMENT.md, "App icon").
 """
 import pathlib
 import sys

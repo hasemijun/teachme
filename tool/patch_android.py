@@ -9,6 +9,9 @@
 4. Security: no Android backup or device-to-device transfer of the app's
    data (the database holds names and PIN hashes), and no unencrypted
    network traffic. See SECURITY.md.
+5. Release signing: release builds are signed with the key described in
+   android/key.properties when that file exists (the release workflow
+   creates it from GitHub secrets); otherwise Flutter's debug key is used.
 
 Run from the project root after `flutter create --platforms=android .`
 It is safe to run more than once.
@@ -89,6 +92,49 @@ for root in resource_roots:
             dest.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(f, dest)
             copied += 1
+
+# 5. release signing (Kotlin build script, Flutter 3.29+)
+gradle = pathlib.Path("android/app/build.gradle.kts")
+SIGNING_MARK = "// TeachMe release signing"
+if gradle.exists() and SIGNING_MARK not in gradle.read_text(encoding="utf-8"):
+    g = gradle.read_text(encoding="utf-8")
+    g = "import java.io.FileInputStream\nimport java.util.Properties\n\n" + g
+    g = g.replace(
+        "\nandroid {",
+        f"""
+{SIGNING_MARK}: android/key.properties holds storeFile, storePassword,
+// keyAlias and keyPassword. It is never committed (see .gitignore).
+val keystoreProperties = Properties()
+val keystorePropertiesFile = rootProject.file("key.properties")
+if (keystorePropertiesFile.exists()) {{
+    keystoreProperties.load(FileInputStream(keystorePropertiesFile))
+}}
+
+android {{
+    signingConfigs {{
+        create("release") {{
+            if (keystorePropertiesFile.exists()) {{
+                keyAlias = keystoreProperties["keyAlias"] as String
+                keyPassword = keystoreProperties["keyPassword"] as String
+                storeFile = file(keystoreProperties["storeFile"] as String)
+                storePassword = keystoreProperties["storePassword"] as String
+            }}
+        }}
+    }}
+""",
+        1,
+    )
+    g = g.replace(
+        'signingConfig = signingConfigs.getByName("debug")',
+        'signingConfig = if (keystorePropertiesFile.exists()) '
+        'signingConfigs.getByName("release") else signingConfigs.getByName("debug")',
+        1,
+    )
+    gradle.write_text(g, encoding="utf-8")
+    print("build.gradle.kts: release signing from android/key.properties")
+elif not gradle.exists():
+    print("Note: android/app/build.gradle.kts not found (older Flutter?); "
+          "release signing not configured.")
 
 print(f"AndroidManifest.xml: label={APP_NAME}, icon, TTS query, no backup, no cleartext")
 print(f"Copied {copied} resource files into {res}")
