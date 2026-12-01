@@ -53,6 +53,13 @@ git tag v1.0.0
 git push origin v1.0.0
 ```
 
+Or push the current `main` to the `release` branch; the workflow then
+creates the tag `v<version>` itself:
+
+```
+git push origin main:release
+```
+
 Set the version in `pubspec.yaml` first (`version: 1.0.0+1`; raise the number
 after `+` for every release). The workflow needs four repository secrets,
 listed at the top of `release.yml`. The release key must stay the same for
