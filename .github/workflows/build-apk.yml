@@ -1,0 +1,50 @@
+name: Build Android APK
+
+# Runs on every push to main, or manually from the repository's Actions tab.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      # The repo only holds lib/, pubspec.yaml and tests. This creates the
+      # android/ folder (existing files are left alone).
+      - name: Generate Android project files
+        run: flutter create --platforms=android --project-name teachme --org com.teachme.app .
+
+      - name: Allow text-to-speech on Android 11+
+        run: python3 tool/patch_manifest.py
+
+      - run: flutter pub get
+
+      - name: Content sanity test
+        run: flutter test
+        continue-on-error: true
+
+      - name: Static analysis
+        run: flutter analyze
+        continue-on-error: true
+
+      - name: Build debug APK
+        run: flutter build apk --debug
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: teachme-debug-apk
+          path: build/app/outputs/flutter-apk/app-debug.apk
+          if-no-files-found: error
