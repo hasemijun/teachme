@@ -25,3 +25,4 @@ local.properties
 .env.*
 # Node tools for the Firestore rules tests
 node_modules/
+*.log

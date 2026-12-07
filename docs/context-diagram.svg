@@ -1,83 +1,178 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1640" height="1200" viewBox="0 0 1640 1200">
-<defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1F1D1B"/></marker></defs>
-<rect width="1640" height="1200" fill="#fff"/>
-<text x="60" y="62" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="30" font-weight="800" fill="#1F1D1B" text-anchor="start">TeachMe Context Diagram</text>
-<text x="60" y="92" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="400" fill="#6B6158" text-anchor="start">Level-0 data flow diagram: the TeachMe app as a single process, and the people and systems it exchanges data with</text>
-<line x1="60" y1="114" x2="1580" y2="114" stroke="#CDBCAB" stroke-width="1.5"/>
-<rect x="655" y="366" width="340" height="540" rx="26" fill="#000" opacity="0.07"/>
-<rect x="650" y="360" width="340" height="540" rx="26" fill="#FAF6F2" stroke="#4B607F" stroke-width="3"/>
-<path d="M650,420 V386 a26,26 0 0 1 26,-26 H964 a26,26 0 0 1 26,26 V420 Z" fill="#4B607F"/>
-<text x="820.0" y="400" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="24" font-weight="800" fill="#fff" text-anchor="middle">0</text>
-<text x="820.0" y="472" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="28" font-weight="800" fill="#1F1D1B" text-anchor="middle">TeachMe App</text>
-<text x="820.0" y="500" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="500" fill="#6B6158" text-anchor="middle">Android phone (Flutter)</text>
-<line x1="680" y1="525" x2="960" y2="525" stroke="#CDBCAB" stroke-width="1.5" stroke-dasharray="6 5"/>
-<text x="686" y="560" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="500" fill="#1F1D1B" text-anchor="start">• Sign in with name + PIN, or as a guest</text>
-<text x="686" y="590" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="500" fill="#1F1D1B" text-anchor="start">• Bilingual lessons (Filipino / English)</text>
-<text x="686" y="620" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="500" fill="#1F1D1B" text-anchor="start">• Spoken step-by-step instructions</text>
-<text x="686" y="650" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="500" fill="#1F1D1B" text-anchor="start">• Practice on a pretend phone</text>
-<text x="686" y="680" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="500" fill="#1F1D1B" text-anchor="start">• Hints, feedback and scores</text>
-<text x="686" y="710" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="500" fill="#1F1D1B" text-anchor="start">• Progress tracking</text>
-<text x="686" y="740" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="500" fill="#1F1D1B" text-anchor="start">• Language and display size settings</text>
-<text x="686" y="770" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="500" fill="#1F1D1B" text-anchor="start">• Offline cache; syncs when online</text>
-<rect x="64" y="580" width="270" height="110" rx="6" fill="#000" opacity="0.07"/>
-<rect x="60" y="575" width="270" height="110" rx="6" fill="#fff" stroke="#1F1D1B" stroke-width="2.2"/>
-<text x="195.0" y="628.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="800" fill="#1F1D1B" text-anchor="middle">Learner</text>
-<text x="195.0" y="652.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#6B6158" text-anchor="middle">older adult user or guest</text>
-<rect x="689" y="155" width="270" height="100" rx="6" fill="#000" opacity="0.07"/>
-<rect x="685" y="150" width="270" height="100" rx="6" fill="#fff" stroke="#1F1D1B" stroke-width="2.2"/>
-<text x="820.0" y="198.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="800" fill="#1F1D1B" text-anchor="middle">Developer</text>
-<text x="820.0" y="222.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#6B6158" text-anchor="middle">TeachMe project team</text>
-<rect x="689" y="1035" width="270" height="100" rx="6" fill="#000" opacity="0.07"/>
-<rect x="685" y="1030" width="270" height="100" rx="6" fill="#fff" stroke="#1F1D1B" stroke-width="2.2"/>
-<text x="820.0" y="1078.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="800" fill="#1F1D1B" text-anchor="middle">Android Text-to-Speech</text>
-<text x="820.0" y="1102.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#6B6158" text-anchor="middle">the phone&#x27;s voice engine</text>
-<rect x="1314" y="385" width="270" height="110" rx="6" fill="#000" opacity="0.07"/>
-<rect x="1310" y="380" width="270" height="110" rx="6" fill="#fff" stroke="#1F1D1B" stroke-width="2.2"/>
-<text x="1445.0" y="433.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="800" fill="#1F1D1B" text-anchor="middle">Firebase Authentication</text>
-<text x="1445.0" y="457.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#6B6158" text-anchor="middle">Google cloud service</text>
-<rect x="1314" y="775" width="270" height="110" rx="6" fill="#000" opacity="0.07"/>
-<rect x="1310" y="770" width="270" height="110" rx="6" fill="#fff" stroke="#1F1D1B" stroke-width="2.2"/>
-<text x="1445.0" y="823.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="800" fill="#1F1D1B" text-anchor="middle">Cloud Firestore</text>
-<text x="1445.0" y="847.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#6B6158" text-anchor="middle">Google cloud database</text>
-<line x1="330" y1="610" x2="650" y2="610" stroke="#1F1D1B" stroke-width="2.2" marker-end="url(#head)"/>
-<line x1="650" y1="650" x2="330" y2="650" stroke="#1F1D1B" stroke-width="2.2" marker-end="url(#head)"/>
-<text x="348" y="544" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#1F1D1B" text-anchor="start">Name + 6-digit PIN, or guest start</text>
-<text x="348" y="563" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#1F1D1B" text-anchor="start">Taps on lessons and practice phone</text>
-<text x="348" y="582" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#1F1D1B" text-anchor="start">Language and display size choices</text>
-<text x="348" y="676" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#1F1D1B" text-anchor="start">Lesson steps (Filipino / English)</text>
-<text x="348" y="695" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#1F1D1B" text-anchor="start">Practice tasks, hints and feedback</text>
-<text x="348" y="714" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#1F1D1B" text-anchor="start">Progress and practice scores</text>
-<text x="348" y="733" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#1F1D1B" text-anchor="start">Sign-in messages</text>
-<line x1="820.0" y1="250" x2="820.0" y2="360" stroke="#1F1D1B" stroke-width="2.2" marker-end="url(#head)"/>
-<text x="836.0" y="292" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#1F1D1B" text-anchor="start">Lesson content and practice</text>
-<text x="836.0" y="311" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#1F1D1B" text-anchor="start">scenarios (in app releases)</text>
-<line x1="770" y1="900" x2="770" y2="1030" stroke="#1F1D1B" stroke-width="2.2" marker-end="url(#head)"/>
-<line x1="870" y1="1030" x2="870" y2="900" stroke="#1F1D1B" stroke-width="2.2" marker-end="url(#head)"/>
-<text x="754" y="950" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#1F1D1B" text-anchor="end">Text to read aloud</text>
-<text x="754" y="969" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#1F1D1B" text-anchor="end">+ chosen language</text>
-<text x="886" y="950" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#1F1D1B" text-anchor="start">Speaking finished</text>
-<text x="886" y="969" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#1F1D1B" text-anchor="start">(or no voice)</text>
-<line x1="990" y1="415" x2="1310" y2="415" stroke="#1F1D1B" stroke-width="2.2" marker-end="url(#head)"/>
-<line x1="1310" y1="455" x2="990" y2="455" stroke="#1F1D1B" stroke-width="2.2" marker-end="url(#head)"/>
-<text x="1008" y="349" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#1F1D1B" text-anchor="start">Create account / sign in</text>
-<text x="1008" y="368" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#1F1D1B" text-anchor="start">(hidden address + PIN)</text>
-<text x="1008" y="387" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#1F1D1B" text-anchor="start">Guest sign-in, PIN change</text>
-<text x="1008" y="481" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#1F1D1B" text-anchor="start">User ID and session</text>
-<text x="1008" y="500" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#1F1D1B" text-anchor="start">Errors (wrong PIN, too many tries)</text>
-<line x1="990" y1="805" x2="1310" y2="805" stroke="#1F1D1B" stroke-width="2.2" marker-end="url(#head)"/>
-<line x1="1310" y1="845" x2="990" y2="845" stroke="#1F1D1B" stroke-width="2.2" marker-end="url(#head)"/>
-<text x="1008" y="739" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#1F1D1B" text-anchor="start">Profile (name, guest flag)</text>
-<text x="1008" y="758" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#1F1D1B" text-anchor="start">Lesson progress and scores</text>
-<text x="1008" y="777" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#1F1D1B" text-anchor="start">Name claim (hashed name)</text>
-<text x="1008" y="871" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#1F1D1B" text-anchor="start">Saved profile and progress</text>
-<text x="1008" y="890" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#1F1D1B" text-anchor="start">Name lookup (sign-in address)</text>
-<rect x="60" y="940" width="500" height="200" rx="12" fill="#fff" stroke="#CDBCAB" stroke-width="1.5"/>
-<text x="82" y="974" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="800" fill="#1F1D1B" text-anchor="start">Legend</text>
-<rect x="82" y="994" width="54" height="34" rx="10" fill="#FAF6F2" stroke="#4B607F" stroke-width="2.5"/>
-<text x="152" y="1017" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="500" fill="#1F1D1B" text-anchor="start">Process: the TeachMe app as one system</text>
-<rect x="82" y="1042" width="54" height="34" rx="4" fill="#fff" stroke="#1F1D1B" stroke-width="2"/>
-<text x="152" y="1065" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="500" fill="#1F1D1B" text-anchor="start">External entity: a person or outside system</text>
-<line x1="82" y1="1106" x2="132" y2="1106" stroke="#1F1D1B" stroke-width="2.2" marker-end="url(#head)"/>
-<text x="152" y="1111" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="500" fill="#1F1D1B" text-anchor="start">Data flow, labelled with the data that moves</text>
-<text x="1580" y="1170" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="500" fill="#6B6158" text-anchor="end">Settings (language, display size) are kept on the phone. Lessons are built into the app.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="2040" height="960" viewBox="0 0 2040 960">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 Z" fill="#1F1F1F"/></marker></defs>
+<rect width="2040" height="960" fill="#fff"/>
+<polyline points="54.0,420.0 54.0,283.0 698.4,283.0" fill="none" stroke="#1F1F1F" stroke-width="1.1" marker-end="url(#a)"/>
+<rect x="300.0" y="274.5" width="112.8" height="17" fill="#F8CECC" stroke="#B85450" stroke-width="1"/>
+<text x="356.4" y="287.3" font-family="Arial, 'Liberation Sans', Helvetica, sans-serif" font-size="12.5" fill="#111" text-anchor="middle">Continue as guest</text>
+<polyline points="83.3,420.0 83.3,305.0 680.0,305.0" fill="none" stroke="#1F1F1F" stroke-width="1.1" marker-end="url(#a)"/>
+<rect x="300.0" y="296.5" width="88.4" height="17" fill="#F8CECC" stroke="#B85450" stroke-width="1"/>
+<text x="344.2" y="309.3" font-family="Arial, 'Liberation Sans', Helvetica, sans-serif" font-size="12.5" fill="#111" text-anchor="middle">Open lessons</text>
+<polyline points="112.7,420.0 112.7,327.0 665.1,327.0" fill="none" stroke="#1F1F1F" stroke-width="1.1" marker-end="url(#a)"/>
+<rect x="300.0" y="318.5" width="112.1" height="17" fill="#F8CECC" stroke="#B85450" stroke-width="1"/>
+<text x="356.0" y="331.3" font-family="Arial, 'Liberation Sans', Helvetica, sans-serif" font-size="12.5" fill="#111" text-anchor="middle">Listen to narration</text>
+<polyline points="142.0,420.0 142.0,349.0 653.1,349.0" fill="none" stroke="#1F1F1F" stroke-width="1.1" marker-end="url(#a)"/>
+<rect x="300.0" y="340.5" width="107.9" height="17" fill="#F8CECC" stroke="#B85450" stroke-width="1"/>
+<text x="353.9" y="353.3" font-family="Arial, 'Liberation Sans', Helvetica, sans-serif" font-size="12.5" fill="#111" text-anchor="middle">Do practice tasks</text>
+<polyline points="171.3,420.0 171.3,371.0 643.4,371.0" fill="none" stroke="#1F1F1F" stroke-width="1.1" marker-end="url(#a)"/>
+<rect x="300.0" y="362.5" width="85.0" height="17" fill="#F8CECC" stroke="#B85450" stroke-width="1"/>
+<text x="342.5" y="375.3" font-family="Arial, 'Liberation Sans', Helvetica, sans-serif" font-size="12.5" fill="#111" text-anchor="middle">Ask for a hint</text>
+<polyline points="200.7,420.0 200.7,393.0 636.0,393.0" fill="none" stroke="#1F1F1F" stroke-width="1.1" marker-end="url(#a)"/>
+<rect x="300.0" y="384.5" width="91.0" height="17" fill="#F8CECC" stroke="#B85450" stroke-width="1"/>
+<text x="345.5" y="397.3" font-family="Arial, 'Liberation Sans', Helvetica, sans-serif" font-size="12.5" fill="#111" text-anchor="middle">View progress</text>
+<polyline points="230.0,420.0 230.0,415.0 630.6,415.0" fill="none" stroke="#1F1F1F" stroke-width="1.1" marker-end="url(#a)"/>
+<rect x="300.0" y="406.5" width="185.8" height="17" fill="#F8CECC" stroke="#B85450" stroke-width="1"/>
+<text x="392.9" y="419.3" font-family="Arial, 'Liberation Sans', Helvetica, sans-serif" font-size="12.5" fill="#111" text-anchor="middle">Change language / display size</text>
+<polyline points="260.0,437.0 627.0,437.0" fill="none" stroke="#1F1F1F" stroke-width="1.1" marker-end="url(#a)"/>
+<rect x="300.0" y="428.5" width="159.3" height="17" fill="#F8CECC" stroke="#B85450" stroke-width="1"/>
+<text x="379.7" y="441.3" font-family="Arial, 'Liberation Sans', Helvetica, sans-serif" font-size="12.5" fill="#111" text-anchor="middle">Create account from guest</text>
+<polyline points="260.0,459.0 625.2,459.0" fill="none" stroke="#1F1F1F" stroke-width="1.1" marker-end="url(#a)"/>
+<rect x="300.0" y="450.5" width="117.6" height="17" fill="#F8CECC" stroke="#B85450" stroke-width="1"/>
+<text x="358.8" y="463.3" font-family="Arial, 'Liberation Sans', Helvetica, sans-serif" font-size="12.5" fill="#111" text-anchor="middle">Leave guest profile</text>
+<polyline points="625.2,481.0 260.0,481.0" fill="none" stroke="#1F1F1F" stroke-width="1.1" marker-end="url(#a)"/>
+<rect x="300.0" y="472.5" width="132.9" height="17" fill="#D5E8D4" stroke="#82B366" stroke-width="1"/>
+<text x="366.5" y="485.3" font-family="Arial, 'Liberation Sans', Helvetica, sans-serif" font-size="12.5" fill="#111" text-anchor="middle">Guest session started</text>
+<polyline points="627.0,503.0 260.0,503.0" fill="none" stroke="#1F1F1F" stroke-width="1.1" marker-end="url(#a)"/>
+<rect x="300.0" y="494.5" width="142.0" height="17" fill="#D5E8D4" stroke="#82B366" stroke-width="1"/>
+<text x="371.0" y="507.3" font-family="Arial, 'Liberation Sans', Helvetica, sans-serif" font-size="12.5" fill="#111" text-anchor="middle">Lesson steps displayed</text>
+<polyline points="630.6,525.0 230.0,525.0 230.0,520.0" fill="none" stroke="#1F1F1F" stroke-width="1.1" marker-end="url(#a)"/>
+<rect x="300.0" y="516.5" width="103.7" height="17" fill="#D5E8D4" stroke="#82B366" stroke-width="1"/>
+<text x="351.9" y="529.3" font-family="Arial, 'Liberation Sans', Helvetica, sans-serif" font-size="12.5" fill="#111" text-anchor="middle">Narration played</text>
+<polyline points="636.0,547.0 200.7,547.0 200.7,520.0" fill="none" stroke="#1F1F1F" stroke-width="1.1" marker-end="url(#a)"/>
+<rect x="300.0" y="538.5" width="151.7" height="17" fill="#D5E8D4" stroke="#82B366" stroke-width="1"/>
+<text x="375.8" y="551.3" font-family="Arial, 'Liberation Sans', Helvetica, sans-serif" font-size="12.5" fill="#111" text-anchor="middle">Practice phone displayed</text>
+<polyline points="643.4,569.0 171.3,569.0 171.3,520.0" fill="none" stroke="#1F1F1F" stroke-width="1.1" marker-end="url(#a)"/>
+<rect x="300.0" y="560.5" width="152.4" height="17" fill="#D5E8D4" stroke="#82B366" stroke-width="1"/>
+<text x="376.2" y="573.3" font-family="Arial, 'Liberation Sans', Helvetica, sans-serif" font-size="12.5" fill="#111" text-anchor="middle">Hint and feedback shown</text>
+<polyline points="653.1,591.0 142.0,591.0 142.0,520.0" fill="none" stroke="#1F1F1F" stroke-width="1.1" marker-end="url(#a)"/>
+<rect x="300.0" y="582.5" width="118.3" height="17" fill="#D5E8D4" stroke="#82B366" stroke-width="1"/>
+<text x="359.2" y="595.3" font-family="Arial, 'Liberation Sans', Helvetica, sans-serif" font-size="12.5" fill="#111" text-anchor="middle">Progress displayed</text>
+<polyline points="665.1,613.0 112.7,613.0 112.7,520.0" fill="none" stroke="#1F1F1F" stroke-width="1.1" marker-end="url(#a)"/>
+<rect x="300.0" y="604.5" width="101.0" height="17" fill="#D5E8D4" stroke="#82B366" stroke-width="1"/>
+<text x="350.5" y="617.3" font-family="Arial, 'Liberation Sans', Helvetica, sans-serif" font-size="12.5" fill="#111" text-anchor="middle">Settings applied</text>
+<polyline points="680.0,635.0 83.3,635.0 83.3,520.0" fill="none" stroke="#1F1F1F" stroke-width="1.1" marker-end="url(#a)"/>
+<rect x="300.0" y="626.5" width="173.9" height="17" fill="#D5E8D4" stroke="#82B366" stroke-width="1"/>
+<text x="387.0" y="639.3" font-family="Arial, 'Liberation Sans', Helvetica, sans-serif" font-size="12.5" fill="#111" text-anchor="middle">Account created confirmation</text>
+<polyline points="698.4,657.0 54.0,657.0 54.0,520.0" fill="none" stroke="#1F1F1F" stroke-width="1.1" marker-end="url(#a)"/>
+<rect x="300.0" y="648.5" width="114.9" height="17" fill="#D5E8D4" stroke="#82B366" stroke-width="1"/>
+<text x="357.4" y="661.3" font-family="Arial, 'Liberation Sans', Helvetica, sans-serif" font-size="12.5" fill="#111" text-anchor="middle">Guest data erased</text>
+<polyline points="1984.0,400.0 1984.0,85.0 720.0,85.0 720.0,262.1" fill="none" stroke="#1F1F1F" stroke-width="1.1" marker-end="url(#a)"/>
+<rect x="1355.8" y="76.5" width="114.2" height="17" fill="#F8CECC" stroke="#B85450" stroke-width="1"/>
+<text x="1412.9" y="89.3" font-family="Arial, 'Liberation Sans', Helvetica, sans-serif" font-size="12.5" fill="#111" text-anchor="middle">Create an account</text>
+<polyline points="1962.0,400.0 1962.0,107.0 751.0,107.0 751.0,238.9" fill="none" stroke="#1F1F1F" stroke-width="1.1" marker-end="url(#a)"/>
+<rect x="1380.2" y="98.5" width="89.8" height="17" fill="#F8CECC" stroke="#B85450" stroke-width="1"/>
+<text x="1425.1" y="111.3" font-family="Arial, 'Liberation Sans', Helvetica, sans-serif" font-size="12.5" fill="#111" text-anchor="middle">Login account</text>
+<polyline points="1940.0,400.0 1940.0,129.0 782.0,129.0 782.0,221.6" fill="none" stroke="#1F1F1F" stroke-width="1.1" marker-end="url(#a)"/>
+<rect x="1368.6" y="120.5" width="101.4" height="17" fill="#F8CECC" stroke="#B85450" stroke-width="1"/>
+<text x="1419.3" y="133.3" font-family="Arial, 'Liberation Sans', Helvetica, sans-serif" font-size="12.5" fill="#111" text-anchor="middle">View homepage</text>
+<polyline points="1918.0,400.0 1918.0,151.0 813.0,151.0 813.0,209.1" fill="none" stroke="#1F1F1F" stroke-width="1.1" marker-end="url(#a)"/>
+<rect x="1368.3" y="142.5" width="101.7" height="17" fill="#F8CECC" stroke="#B85450" stroke-width="1"/>
+<text x="1419.2" y="155.3" font-family="Arial, 'Liberation Sans', Helvetica, sans-serif" font-size="12.5" fill="#111" text-anchor="middle">Continue lesson</text>
+<polyline points="1896.0,400.0 1896.0,173.0 844.0,173.0 844.0,200.8" fill="none" stroke="#1F1F1F" stroke-width="1.1" marker-end="url(#a)"/>
+<rect x="1387.8" y="164.5" width="82.2" height="17" fill="#F8CECC" stroke="#B85450" stroke-width="1"/>
+<text x="1428.9" y="177.3" font-family="Arial, 'Liberation Sans', Helvetica, sans-serif" font-size="12.5" fill="#111" text-anchor="middle">Open lesson</text>
+<polyline points="1874.0,400.0 1874.0,195.0 875.0,195.0 875.0,196.1" fill="none" stroke="#1F1F1F" stroke-width="1.1" marker-end="url(#a)"/>
+<rect x="1357.9" y="186.5" width="112.1" height="17" fill="#F8CECC" stroke="#B85450" stroke-width="1"/>
+<text x="1414.0" y="199.3" font-family="Arial, 'Liberation Sans', Helvetica, sans-serif" font-size="12.5" fill="#111" text-anchor="middle">Listen to narration</text>
+<polyline points="1852.0,400.0 1852.0,217.0 1007.8,217.0" fill="none" stroke="#1F1F1F" stroke-width="1.1" marker-end="url(#a)"/>
+<rect x="1384.4" y="208.5" width="85.6" height="17" fill="#F8CECC" stroke="#B85450" stroke-width="1"/>
+<text x="1427.2" y="221.3" font-family="Arial, 'Liberation Sans', Helvetica, sans-serif" font-size="12.5" fill="#111" text-anchor="middle">Start practice</text>
+<polyline points="1830.0,400.0 1830.0,239.0 1049.2,239.0" fill="none" stroke="#1F1F1F" stroke-width="1.1" marker-end="url(#a)"/>
+<rect x="1362.1" y="230.5" width="107.9" height="17" fill="#F8CECC" stroke="#B85450" stroke-width="1"/>
+<text x="1416.1" y="243.3" font-family="Arial, 'Liberation Sans', Helvetica, sans-serif" font-size="12.5" fill="#111" text-anchor="middle">Do practice tasks</text>
+<polyline points="1808.0,400.0 1808.0,261.0 1078.7,261.0" fill="none" stroke="#1F1F1F" stroke-width="1.1" marker-end="url(#a)"/>
+<rect x="1385.0" y="252.5" width="85.0" height="17" fill="#F8CECC" stroke="#B85450" stroke-width="1"/>
+<text x="1427.5" y="265.3" font-family="Arial, 'Liberation Sans', Helvetica, sans-serif" font-size="12.5" fill="#111" text-anchor="middle">Ask for a hint</text>
+<polyline points="1786.0,400.0 1786.0,283.0 1101.6,283.0" fill="none" stroke="#1F1F1F" stroke-width="1.1" marker-end="url(#a)"/>
+<rect x="1378.8" y="274.5" width="91.2" height="17" fill="#F8CECC" stroke="#B85450" stroke-width="1"/>
+<text x="1424.4" y="287.3" font-family="Arial, 'Liberation Sans', Helvetica, sans-serif" font-size="12.5" fill="#111" text-anchor="middle">Practice again</text>
+<polyline points="1764.0,400.0 1764.0,305.0 1120.0,305.0" fill="none" stroke="#1F1F1F" stroke-width="1.1" marker-end="url(#a)"/>
+<rect x="1379.0" y="296.5" width="91.0" height="17" fill="#F8CECC" stroke="#B85450" stroke-width="1"/>
+<text x="1424.5" y="309.3" font-family="Arial, 'Liberation Sans', Helvetica, sans-serif" font-size="12.5" fill="#111" text-anchor="middle">View progress</text>
+<polyline points="1742.0,400.0 1742.0,327.0 1134.9,327.0" fill="none" stroke="#1F1F1F" stroke-width="1.1" marker-end="url(#a)"/>
+<rect x="1373.2" y="318.5" width="96.8" height="17" fill="#F8CECC" stroke="#B85450" stroke-width="1"/>
+<text x="1421.6" y="331.3" font-family="Arial, 'Liberation Sans', Helvetica, sans-serif" font-size="12.5" fill="#111" text-anchor="middle">Erase progress</text>
+<polyline points="1720.0,400.0 1720.0,349.0 1146.9,349.0" fill="none" stroke="#1F1F1F" stroke-width="1.1" marker-end="url(#a)"/>
+<rect x="1401.7" y="340.5" width="68.3" height="17" fill="#F8CECC" stroke="#B85450" stroke-width="1"/>
+<text x="1435.9" y="353.3" font-family="Arial, 'Liberation Sans', Helvetica, sans-serif" font-size="12.5" fill="#111" text-anchor="middle">Edit name</text>
+<polyline points="1698.0,400.0 1698.0,371.0 1156.6,371.0" fill="none" stroke="#1F1F1F" stroke-width="1.1" marker-end="url(#a)"/>
+<rect x="1389.9" y="362.5" width="80.1" height="17" fill="#F8CECC" stroke="#B85450" stroke-width="1"/>
+<text x="1429.9" y="375.3" font-family="Arial, 'Liberation Sans', Helvetica, sans-serif" font-size="12.5" fill="#111" text-anchor="middle">Change PIN</text>
+<polyline points="1676.0,400.0 1676.0,393.0 1164.0,393.0" fill="none" stroke="#1F1F1F" stroke-width="1.1" marker-end="url(#a)"/>
+<rect x="1359.3" y="384.5" width="110.7" height="17" fill="#F8CECC" stroke="#B85450" stroke-width="1"/>
+<text x="1414.6" y="397.3" font-family="Arial, 'Liberation Sans', Helvetica, sans-serif" font-size="12.5" fill="#111" text-anchor="middle">Change language</text>
+<polyline points="1660.0,415.0 1169.4,415.0" fill="none" stroke="#1F1F1F" stroke-width="1.1" marker-end="url(#a)"/>
+<rect x="1346.1" y="406.5" width="123.9" height="17" fill="#F8CECC" stroke="#B85450" stroke-width="1"/>
+<text x="1408.1" y="419.3" font-family="Arial, 'Liberation Sans', Helvetica, sans-serif" font-size="12.5" fill="#111" text-anchor="middle">Change display size</text>
+<polyline points="1660.0,437.0 1173.0,437.0" fill="none" stroke="#1F1F1F" stroke-width="1.1" marker-end="url(#a)"/>
+<rect x="1368.6" y="428.5" width="101.4" height="17" fill="#F8CECC" stroke="#B85450" stroke-width="1"/>
+<text x="1419.3" y="441.3" font-family="Arial, 'Liberation Sans', Helvetica, sans-serif" font-size="12.5" fill="#111" text-anchor="middle">View help / FAQ</text>
+<polyline points="1660.0,459.0 1174.8,459.0" fill="none" stroke="#1F1F1F" stroke-width="1.1" marker-end="url(#a)"/>
+<rect x="1372.5" y="450.5" width="97.5" height="17" fill="#F8CECC" stroke="#B85450" stroke-width="1"/>
+<text x="1421.3" y="463.3" font-family="Arial, 'Liberation Sans', Helvetica, sans-serif" font-size="12.5" fill="#111" text-anchor="middle">Logout account</text>
+<polyline points="1174.8,481.0 1660.0,481.0" fill="none" stroke="#1F1F1F" stroke-width="1.1" marker-end="url(#a)"/>
+<rect x="1293.3" y="472.5" width="176.7" height="17" fill="#D5E8D4" stroke="#82B366" stroke-width="1"/>
+<text x="1381.7" y="485.3" font-family="Arial, 'Liberation Sans', Helvetica, sans-serif" font-size="12.5" fill="#111" text-anchor="middle">Account creation confirmation</text>
+<polyline points="1173.0,503.0 1660.0,503.0" fill="none" stroke="#1F1F1F" stroke-width="1.1" marker-end="url(#a)"/>
+<rect x="1287.8" y="494.5" width="182.2" height="17" fill="#D5E8D4" stroke="#82B366" stroke-width="1"/>
+<text x="1378.9" y="507.3" font-family="Arial, 'Liberation Sans', Helvetica, sans-serif" font-size="12.5" fill="#111" text-anchor="middle">Login success / error message</text>
+<polyline points="1169.4,525.0 1660.0,525.0" fill="none" stroke="#1F1F1F" stroke-width="1.1" marker-end="url(#a)"/>
+<rect x="1340.5" y="516.5" width="129.5" height="17" fill="#D5E8D4" stroke="#82B366" stroke-width="1"/>
+<text x="1405.3" y="529.3" font-family="Arial, 'Liberation Sans', Helvetica, sans-serif" font-size="12.5" fill="#111" text-anchor="middle">Homepage displayed</text>
+<polyline points="1164.0,547.0 1676.0,547.0 1676.0,540.0" fill="none" stroke="#1F1F1F" stroke-width="1.1" marker-end="url(#a)"/>
+<rect x="1342.6" y="538.5" width="127.4" height="17" fill="#D5E8D4" stroke="#82B366" stroke-width="1"/>
+<text x="1406.3" y="551.3" font-family="Arial, 'Liberation Sans', Helvetica, sans-serif" font-size="12.5" fill="#111" text-anchor="middle">Lesson list displayed</text>
+<polyline points="1156.6,569.0 1698.0,569.0 1698.0,540.0" fill="none" stroke="#1F1F1F" stroke-width="1.1" marker-end="url(#a)"/>
+<rect x="1328.0" y="560.5" width="142.0" height="17" fill="#D5E8D4" stroke="#82B366" stroke-width="1"/>
+<text x="1399.0" y="573.3" font-family="Arial, 'Liberation Sans', Helvetica, sans-serif" font-size="12.5" fill="#111" text-anchor="middle">Lesson steps displayed</text>
+<polyline points="1146.9,591.0 1720.0,591.0 1720.0,540.0" fill="none" stroke="#1F1F1F" stroke-width="1.1" marker-end="url(#a)"/>
+<rect x="1366.3" y="582.5" width="103.7" height="17" fill="#D5E8D4" stroke="#82B366" stroke-width="1"/>
+<text x="1418.1" y="595.3" font-family="Arial, 'Liberation Sans', Helvetica, sans-serif" font-size="12.5" fill="#111" text-anchor="middle">Narration played</text>
+<polyline points="1134.9,613.0 1742.0,613.0 1742.0,540.0" fill="none" stroke="#1F1F1F" stroke-width="1.1" marker-end="url(#a)"/>
+<rect x="1318.3" y="604.5" width="151.7" height="17" fill="#D5E8D4" stroke="#82B366" stroke-width="1"/>
+<text x="1394.2" y="617.3" font-family="Arial, 'Liberation Sans', Helvetica, sans-serif" font-size="12.5" fill="#111" text-anchor="middle">Practice phone displayed</text>
+<polyline points="1120.0,635.0 1764.0,635.0 1764.0,540.0" fill="none" stroke="#1F1F1F" stroke-width="1.1" marker-end="url(#a)"/>
+<rect x="1371.8" y="626.5" width="98.2" height="17" fill="#D5E8D4" stroke="#82B366" stroke-width="1"/>
+<text x="1420.9" y="639.3" font-family="Arial, 'Liberation Sans', Helvetica, sans-serif" font-size="12.5" fill="#111" text-anchor="middle">Hint highlighted</text>
+<polyline points="1101.6,657.0 1786.0,657.0 1786.0,540.0" fill="none" stroke="#1F1F1F" stroke-width="1.1" marker-end="url(#a)"/>
+<rect x="1321.1" y="648.5" width="148.9" height="17" fill="#D5E8D4" stroke="#82B366" stroke-width="1"/>
+<text x="1395.6" y="661.3" font-family="Arial, 'Liberation Sans', Helvetica, sans-serif" font-size="12.5" fill="#111" text-anchor="middle">Mistake feedback shown</text>
+<polyline points="1078.7,679.0 1808.0,679.0 1808.0,540.0" fill="none" stroke="#1F1F1F" stroke-width="1.1" marker-end="url(#a)"/>
+<rect x="1322.5" y="670.5" width="147.5" height="17" fill="#D5E8D4" stroke="#82B366" stroke-width="1"/>
+<text x="1396.3" y="683.3" font-family="Arial, 'Liberation Sans', Helvetica, sans-serif" font-size="12.5" fill="#111" text-anchor="middle">Practice score displayed</text>
+<polyline points="1049.2,701.0 1830.0,701.0 1830.0,540.0" fill="none" stroke="#1F1F1F" stroke-width="1.1" marker-end="url(#a)"/>
+<rect x="1351.7" y="692.5" width="118.3" height="17" fill="#D5E8D4" stroke="#82B366" stroke-width="1"/>
+<text x="1410.8" y="705.3" font-family="Arial, 'Liberation Sans', Helvetica, sans-serif" font-size="12.5" fill="#111" text-anchor="middle">Progress displayed</text>
+<polyline points="1007.8,723.0 1852.0,723.0 1852.0,540.0" fill="none" stroke="#1F1F1F" stroke-width="1.1" marker-end="url(#a)"/>
+<rect x="1294.7" y="714.5" width="175.3" height="17" fill="#D5E8D4" stroke="#82B366" stroke-width="1"/>
+<text x="1382.4" y="727.3" font-family="Arial, 'Liberation Sans', Helvetica, sans-serif" font-size="12.5" fill="#111" text-anchor="middle">Progress erased confirmation</text>
+<polyline points="875.0,743.9 875.0,745.0 1874.0,745.0 1874.0,540.0" fill="none" stroke="#1F1F1F" stroke-width="1.1" marker-end="url(#a)"/>
+<rect x="1304.4" y="736.5" width="165.6" height="17" fill="#D5E8D4" stroke="#82B366" stroke-width="1"/>
+<text x="1387.2" y="749.3" font-family="Arial, 'Liberation Sans', Helvetica, sans-serif" font-size="12.5" fill="#111" text-anchor="middle">Name updated confirmation</text>
+<polyline points="844.0,739.2 844.0,767.0 1896.0,767.0 1896.0,540.0" fill="none" stroke="#1F1F1F" stroke-width="1.1" marker-end="url(#a)"/>
+<rect x="1314.2" y="758.5" width="155.8" height="17" fill="#D5E8D4" stroke="#82B366" stroke-width="1"/>
+<text x="1392.1" y="771.3" font-family="Arial, 'Liberation Sans', Helvetica, sans-serif" font-size="12.5" fill="#111" text-anchor="middle">PIN changed confirmation</text>
+<polyline points="813.0,730.9 813.0,789.0 1918.0,789.0 1918.0,540.0" fill="none" stroke="#1F1F1F" stroke-width="1.1" marker-end="url(#a)"/>
+<rect x="1350.3" y="780.5" width="119.7" height="17" fill="#D5E8D4" stroke="#82B366" stroke-width="1"/>
+<text x="1410.1" y="793.3" font-family="Arial, 'Liberation Sans', Helvetica, sans-serif" font-size="12.5" fill="#111" text-anchor="middle">Language switched</text>
+<polyline points="782.0,718.4 782.0,811.0 1940.0,811.0 1940.0,540.0" fill="none" stroke="#1F1F1F" stroke-width="1.1" marker-end="url(#a)"/>
+<rect x="1342.6" y="802.5" width="127.4" height="17" fill="#D5E8D4" stroke="#82B366" stroke-width="1"/>
+<text x="1406.3" y="815.3" font-family="Arial, 'Liberation Sans', Helvetica, sans-serif" font-size="12.5" fill="#111" text-anchor="middle">Display size updated</text>
+<polyline points="751.0,701.1 751.0,833.0 1962.0,833.0 1962.0,540.0" fill="none" stroke="#1F1F1F" stroke-width="1.1" marker-end="url(#a)"/>
+<rect x="1340.6" y="824.5" width="129.4" height="17" fill="#D5E8D4" stroke="#82B366" stroke-width="1"/>
+<text x="1405.3" y="837.3" font-family="Arial, 'Liberation Sans', Helvetica, sans-serif" font-size="12.5" fill="#111" text-anchor="middle">Help / FAQ displayed</text>
+<polyline points="720.0,677.9 720.0,855.0 1984.0,855.0 1984.0,540.0" fill="none" stroke="#1F1F1F" stroke-width="1.1" marker-end="url(#a)"/>
+<rect x="1395.4" y="846.5" width="74.6" height="17" fill="#D5E8D4" stroke="#82B366" stroke-width="1"/>
+<text x="1432.7" y="859.3" font-family="Arial, 'Liberation Sans', Helvetica, sans-serif" font-size="12.5" fill="#111" text-anchor="middle">Logged out</text>
+<circle cx="900" cy="470" r="275" fill="#DAE8FC"/>
+<text x="900" y="452" font-family="Arial, 'Liberation Sans', Helvetica, sans-serif" font-size="17" font-weight="700" fill="#111" text-anchor="middle">TeachMe: A Bilingual</text>
+<text x="900" y="474" font-family="Arial, 'Liberation Sans', Helvetica, sans-serif" font-size="17" font-weight="700" fill="#111" text-anchor="middle">Smartphone Literacy App</text>
+<text x="900" y="496" font-family="Arial, 'Liberation Sans', Helvetica, sans-serif" font-size="17" font-weight="700" fill="#111" text-anchor="middle">for Older Filipino Adults</text>
+<rect x="40" y="420" width="220" height="100" fill="#FFE6CC" stroke="#D79B00" stroke-width="1.2"/>
+<text x="150.0" y="476.0" font-family="Arial, 'Liberation Sans', Helvetica, sans-serif" font-size="17" fill="#111" text-anchor="middle">Guest Users</text>
+<rect x="1660" y="400" width="340" height="140" fill="#FFE6CC" stroke="#D79B00" stroke-width="1.2"/>
+<text x="1830.0" y="476.0" font-family="Arial, 'Liberation Sans', Helvetica, sans-serif" font-size="17" fill="#111" text-anchor="middle">Registered Users</text>
+<rect x="40" y="890" width="26" height="15" fill="#F8CECC" stroke="#B85450"/>
+<text x="74" y="902" font-family="Arial, 'Liberation Sans', Helvetica, sans-serif" font-size="13" fill="#111">Data flow from the user to the system</text>
+<rect x="40" y="916" width="26" height="15" fill="#D5E8D4" stroke="#82B366"/>
+<text x="74" y="928" font-family="Arial, 'Liberation Sans', Helvetica, sans-serif" font-size="13" fill="#111">Data flow from the system to the user</text>
 </svg>
