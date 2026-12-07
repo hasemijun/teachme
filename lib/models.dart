@@ -3,11 +3,13 @@ import 'dart:convert';
 import 'i18n.dart';
 
 class AppUser {
-  final int id;
+  /// Firebase user id.
+  final String id;
   final String name;
 
-  /// Guest profiles have no name or PIN. Their progress is kept on the phone
-  /// until they log out, or carried over if they create an account.
+  /// Guest profiles have no name or PIN (Firebase anonymous sign-in).
+  /// Their progress is kept until they log out, or carried over if they
+  /// create an account.
   final bool isGuest;
   const AppUser({required this.id, required this.name, this.isGuest = false});
 
@@ -88,7 +90,7 @@ class LessonProgress {
   final int lastStep;
   final bool completed;
   /// Best practice score so far: steps done without a hint or mistake.
-  /// (Stored in the quiz_score / quiz_total columns.)
+  /// (Stored in Firestore as practiceScore / practiceTotal.)
   final int? practiceScore;
   final int? practiceTotal;
   final String? updatedAt;
@@ -102,12 +104,13 @@ class LessonProgress {
 
   bool get started => completed || lastStep > 0;
 
-  factory LessonProgress.fromMap(Map<String, Object?> m) => LessonProgress(
-        lastStep: m['last_step'] as int,
-        completed: (m['completed'] as int) == 1,
-        practiceScore: m['quiz_score'] as int?,
-        practiceTotal: m['quiz_total'] as int?,
-        updatedAt: m['updated_at'] as String?,
+  factory LessonProgress.fromFirestore(Map<String, dynamic> m) =>
+      LessonProgress(
+        lastStep: (m['lastStep'] as num?)?.toInt() ?? 0,
+        completed: m['completed'] == true,
+        practiceScore: (m['practiceScore'] as num?)?.toInt(),
+        practiceTotal: (m['practiceTotal'] as num?)?.toInt(),
+        updatedAt: m['updatedAt'] as String?,
       );
 }
 

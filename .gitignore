@@ -23,3 +23,5 @@ key.properties
 local.properties
 .env
 .env.*
+# Node tools for the Firestore rules tests
+node_modules/

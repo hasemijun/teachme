@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1640" height="1200" viewBox="0 0 1640 1200">
+<defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1F1D1B"/></marker></defs>
+<rect width="1640" height="1200" fill="#fff"/>
+<text x="60" y="62" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="30" font-weight="800" fill="#1F1D1B" text-anchor="start">TeachMe Context Diagram</text>
+<text x="60" y="92" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="400" fill="#6B6158" text-anchor="start">Level-0 data flow diagram: the TeachMe app as a single process, and the people and systems it exchanges data with</text>
+<line x1="60" y1="114" x2="1580" y2="114" stroke="#CDBCAB" stroke-width="1.5"/>
+<rect x="655" y="366" width="340" height="540" rx="26" fill="#000" opacity="0.07"/>
+<rect x="650" y="360" width="340" height="540" rx="26" fill="#FAF6F2" stroke="#4B607F" stroke-width="3"/>
+<path d="M650,420 V386 a26,26 0 0 1 26,-26 H964 a26,26 0 0 1 26,26 V420 Z" fill="#4B607F"/>
+<text x="820.0" y="400" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="24" font-weight="800" fill="#fff" text-anchor="middle">0</text>
+<text x="820.0" y="472" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="28" font-weight="800" fill="#1F1D1B" text-anchor="middle">TeachMe App</text>
+<text x="820.0" y="500" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="500" fill="#6B6158" text-anchor="middle">Android phone (Flutter)</text>
+<line x1="680" y1="525" x2="960" y2="525" stroke="#CDBCAB" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="686" y="560" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="500" fill="#1F1D1B" text-anchor="start">• Sign in with name + PIN, or as a guest</text>
+<text x="686" y="590" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="500" fill="#1F1D1B" text-anchor="start">• Bilingual lessons (Filipino / English)</text>
+<text x="686" y="620" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="500" fill="#1F1D1B" text-anchor="start">• Spoken step-by-step instructions</text>
+<text x="686" y="650" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="500" fill="#1F1D1B" text-anchor="start">• Practice on a pretend phone</text>
+<text x="686" y="680" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="500" fill="#1F1D1B" text-anchor="start">• Hints, feedback and scores</text>
+<text x="686" y="710" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="500" fill="#1F1D1B" text-anchor="start">• Progress tracking</text>
+<text x="686" y="740" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="500" fill="#1F1D1B" text-anchor="start">• Language and display size settings</text>
+<text x="686" y="770" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="500" fill="#1F1D1B" text-anchor="start">• Offline cache; syncs when online</text>
+<rect x="64" y="580" width="270" height="110" rx="6" fill="#000" opacity="0.07"/>
+<rect x="60" y="575" width="270" height="110" rx="6" fill="#fff" stroke="#1F1D1B" stroke-width="2.2"/>
+<text x="195.0" y="628.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="800" fill="#1F1D1B" text-anchor="middle">Learner</text>
+<text x="195.0" y="652.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#6B6158" text-anchor="middle">older adult user or guest</text>
+<rect x="689" y="155" width="270" height="100" rx="6" fill="#000" opacity="0.07"/>
+<rect x="685" y="150" width="270" height="100" rx="6" fill="#fff" stroke="#1F1D1B" stroke-width="2.2"/>
+<text x="820.0" y="198.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="800" fill="#1F1D1B" text-anchor="middle">Developer</text>
+<text x="820.0" y="222.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#6B6158" text-anchor="middle">TeachMe project team</text>
+<rect x="689" y="1035" width="270" height="100" rx="6" fill="#000" opacity="0.07"/>
+<rect x="685" y="1030" width="270" height="100" rx="6" fill="#fff" stroke="#1F1D1B" stroke-width="2.2"/>
+<text x="820.0" y="1078.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="800" fill="#1F1D1B" text-anchor="middle">Android Text-to-Speech</text>
+<text x="820.0" y="1102.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#6B6158" text-anchor="middle">the phone&#x27;s voice engine</text>
+<rect x="1314" y="385" width="270" height="110" rx="6" fill="#000" opacity="0.07"/>
+<rect x="1310" y="380" width="270" height="110" rx="6" fill="#fff" stroke="#1F1D1B" stroke-width="2.2"/>
+<text x="1445.0" y="433.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="800" fill="#1F1D1B" text-anchor="middle">Firebase Authentication</text>
+<text x="1445.0" y="457.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#6B6158" text-anchor="middle">Google cloud service</text>
+<rect x="1314" y="775" width="270" height="110" rx="6" fill="#000" opacity="0.07"/>
+<rect x="1310" y="770" width="270" height="110" rx="6" fill="#fff" stroke="#1F1D1B" stroke-width="2.2"/>
+<text x="1445.0" y="823.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="800" fill="#1F1D1B" text-anchor="middle">Cloud Firestore</text>
+<text x="1445.0" y="847.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#6B6158" text-anchor="middle">Google cloud database</text>
+<line x1="330" y1="610" x2="650" y2="610" stroke="#1F1D1B" stroke-width="2.2" marker-end="url(#head)"/>
+<line x1="650" y1="650" x2="330" y2="650" stroke="#1F1D1B" stroke-width="2.2" marker-end="url(#head)"/>
+<text x="348" y="544" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#1F1D1B" text-anchor="start">Name + 6-digit PIN, or guest start</text>
+<text x="348" y="563" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#1F1D1B" text-anchor="start">Taps on lessons and practice phone</text>
+<text x="348" y="582" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#1F1D1B" text-anchor="start">Language and display size choices</text>
+<text x="348" y="676" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#1F1D1B" text-anchor="start">Lesson steps (Filipino / English)</text>
+<text x="348" y="695" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#1F1D1B" text-anchor="start">Practice tasks, hints and feedback</text>
+<text x="348" y="714" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#1F1D1B" text-anchor="start">Progress and practice scores</text>
+<text x="348" y="733" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#1F1D1B" text-anchor="start">Sign-in messages</text>
+<line x1="820.0" y1="250" x2="820.0" y2="360" stroke="#1F1D1B" stroke-width="2.2" marker-end="url(#head)"/>
+<text x="836.0" y="292" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#1F1D1B" text-anchor="start">Lesson content and practice</text>
+<text x="836.0" y="311" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#1F1D1B" text-anchor="start">scenarios (in app releases)</text>
+<line x1="770" y1="900" x2="770" y2="1030" stroke="#1F1D1B" stroke-width="2.2" marker-end="url(#head)"/>
+<line x1="870" y1="1030" x2="870" y2="900" stroke="#1F1D1B" stroke-width="2.2" marker-end="url(#head)"/>
+<text x="754" y="950" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#1F1D1B" text-anchor="end">Text to read aloud</text>
+<text x="754" y="969" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#1F1D1B" text-anchor="end">+ chosen language</text>
+<text x="886" y="950" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#1F1D1B" text-anchor="start">Speaking finished</text>
+<text x="886" y="969" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#1F1D1B" text-anchor="start">(or no voice)</text>
+<line x1="990" y1="415" x2="1310" y2="415" stroke="#1F1D1B" stroke-width="2.2" marker-end="url(#head)"/>
+<line x1="1310" y1="455" x2="990" y2="455" stroke="#1F1D1B" stroke-width="2.2" marker-end="url(#head)"/>
+<text x="1008" y="349" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#1F1D1B" text-anchor="start">Create account / sign in</text>
+<text x="1008" y="368" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#1F1D1B" text-anchor="start">(hidden address + PIN)</text>
+<text x="1008" y="387" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#1F1D1B" text-anchor="start">Guest sign-in, PIN change</text>
+<text x="1008" y="481" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#1F1D1B" text-anchor="start">User ID and session</text>
+<text x="1008" y="500" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#1F1D1B" text-anchor="start">Errors (wrong PIN, too many tries)</text>
+<line x1="990" y1="805" x2="1310" y2="805" stroke="#1F1D1B" stroke-width="2.2" marker-end="url(#head)"/>
+<line x1="1310" y1="845" x2="990" y2="845" stroke="#1F1D1B" stroke-width="2.2" marker-end="url(#head)"/>
+<text x="1008" y="739" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#1F1D1B" text-anchor="start">Profile (name, guest flag)</text>
+<text x="1008" y="758" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#1F1D1B" text-anchor="start">Lesson progress and scores</text>
+<text x="1008" y="777" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#1F1D1B" text-anchor="start">Name claim (hashed name)</text>
+<text x="1008" y="871" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#1F1D1B" text-anchor="start">Saved profile and progress</text>
+<text x="1008" y="890" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#1F1D1B" text-anchor="start">Name lookup (sign-in address)</text>
+<rect x="60" y="940" width="500" height="200" rx="12" fill="#fff" stroke="#CDBCAB" stroke-width="1.5"/>
+<text x="82" y="974" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="800" fill="#1F1D1B" text-anchor="start">Legend</text>
+<rect x="82" y="994" width="54" height="34" rx="10" fill="#FAF6F2" stroke="#4B607F" stroke-width="2.5"/>
+<text x="152" y="1017" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="500" fill="#1F1D1B" text-anchor="start">Process: the TeachMe app as one system</text>
+<rect x="82" y="1042" width="54" height="34" rx="4" fill="#fff" stroke="#1F1D1B" stroke-width="2"/>
+<text x="152" y="1065" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="500" fill="#1F1D1B" text-anchor="start">External entity: a person or outside system</text>
+<line x1="82" y1="1106" x2="132" y2="1106" stroke="#1F1D1B" stroke-width="2.2" marker-end="url(#head)"/>
+<text x="152" y="1111" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="500" fill="#1F1D1B" text-anchor="start">Data flow, labelled with the data that moves</text>
+<text x="1580" y="1170" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="500" fill="#6B6158" text-anchor="end">Settings (language, display size) are kept on the phone. Lessons are built into the app.</text>
+</svg>

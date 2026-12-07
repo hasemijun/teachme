@@ -1,3 +1,4 @@
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 
 import 'db.dart';
@@ -10,6 +11,13 @@ import 'ui_scale.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  // Reads the project settings from android/app/google-services.json
+  // (see docs/FIREBASE.md). Firestore keeps an offline cache by default.
+  try {
+    await Firebase.initializeApp();
+  } catch (e) {
+    _firebaseError = e;
+  }
   var lang = AppLang.fil;
   double? uiScale; // null = automatic
   try {
@@ -28,6 +36,9 @@ Future<void> main() async {
   });
   runApp(TeachMeApp(lang: langCtl, scale: scaleCtl));
 }
+
+/// Set when Firebase could not start (e.g. google-services.json missing).
+Object? _firebaseError;
 
 class TeachMeApp extends StatelessWidget {
   final LangController lang;
@@ -59,7 +70,9 @@ class _Gate extends StatefulWidget {
 }
 
 class _GateState extends State<_Gate> {
-  late final Future<AppUser?> _future = AppDb.instance.currentUser();
+  late final Future<AppUser?> _future = _firebaseError != null
+      ? Future.error(_firebaseError!)
+      : AppDb.instance.currentUser();
 
   @override
   Widget build(BuildContext context) {

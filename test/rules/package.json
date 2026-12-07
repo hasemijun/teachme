@@ -1,0 +1,14 @@
+{
+  "name": "teachme-firestore-rules-tests",
+  "private": true,
+  "description": "Tests firestore.rules with the Firebase emulator. Run: npm ci && npm test",
+  "type": "module",
+  "scripts": {
+    "test": "firebase emulators:exec --only firestore --project demo-teachme --config ../../firebase.json \"node --test rules.test.mjs\""
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^6.0.0",
+    "firebase": "^13.4.0",
+    "firebase-tools": "^15.38.1"
+  }
+}

@@ -1,11 +1,8 @@
-// UI scaling: automatic 75% on phones, limits, settings control, saving.
+// UI scaling: automatic 75% on phones, limits, settings control.
 // Run with: flutter test
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sqflite_common_ffi/sqflite_ffi.dart';
-import 'package:path/path.dart' as p;
-import 'package:teachme/db.dart';
 import 'package:teachme/i18n.dart';
 import 'package:teachme/theme.dart';
 import 'package:teachme/ui.dart';
@@ -101,17 +98,5 @@ void main() {
     await t.pumpAndSettle();
     expect(ctl.value, isNull);
     expect(find.text('75%'), findsOneWidget);
-  });
-
-  test('setting is saved', () async {
-    sqfliteFfiInit();
-    databaseFactory = databaseFactoryFfi;
-    await deleteDatabase(p.join(await getDatabasesPath(), 'teachme.db'));
-    final db = AppDb.instance;
-    expect(await db.loadUiScale(), isNull);
-    await db.saveUiScale(0.85);
-    expect(await db.loadUiScale(), closeTo(0.85, 1e-9));
-    await db.saveUiScale(null);
-    expect(await db.loadUiScale(), isNull);
   });
 }

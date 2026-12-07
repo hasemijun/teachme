@@ -127,13 +127,13 @@ class _AuthScreenState extends State<AuthScreen> {
                         controller: _pin,
                         keyboardType: TextInputType.number,
                         obscureText: _hidePin,
-                        maxLength: 4,
+                        maxLength: AppDb.pinLength,
                         inputFormatters: [
                           FilteringTextInputFormatter.digitsOnly,
                         ],
                         style: tt.bodyLarge,
                         decoration: field(
-                          s.t('PIN (4 na numero)', 'PIN (4 digits)'),
+                          s.t('PIN (6 na numero)', 'PIN (6 digits)'),
                           suffix: IconButton(
                             tooltip: _hidePin
                                 ? s.t('Ipakita ang PIN', 'Show PIN')

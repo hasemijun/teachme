@@ -243,13 +243,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   TextField(
                     controller: _pin,
                     keyboardType: TextInputType.number,
-                    maxLength: 4,
+                    maxLength: AppDb.pinLength,
                     obscureText: true,
                     inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                     style: tt.bodyLarge,
                     decoration: field(
                       guest
-                          ? s.t('PIN (4 na numero)', 'PIN (4 digits)')
+                          ? s.t('PIN (6 na numero)', 'PIN (6 digits)')
                           : s.t(
                               'Bagong PIN (blangko kung hindi papalitan)',
                               'New PIN (blank to keep current)',
@@ -261,7 +261,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     TextField(
                       controller: _currentPin,
                       keyboardType: TextInputType.number,
-                      maxLength: 4,
+                      maxLength: AppDb.pinLength,
                       obscureText: true,
                       inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                       style: tt.bodyLarge,

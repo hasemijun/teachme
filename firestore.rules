@@ -1,0 +1,64 @@
+rules_version = '2';
+
+// TeachMe security rules. Each signed-in person (including guests) can read
+// and write only their own profile and progress. Deploy with:
+//   firebase deploy --only firestore:rules
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // users/{uid}: { name, isGuest, createdAt }
+    match /users/{uid} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['name', 'isGuest', 'createdAt'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() <= 40
+        && request.resource.data.isGuest is bool;
+
+      // users/{uid}/progress/{lessonId}
+      match /progress/{lessonId} {
+        allow read, delete: if request.auth != null && request.auth.uid == uid;
+        allow create, update: if request.auth != null && request.auth.uid == uid
+          && lessonId in ['tawag', 'text', 'litrato', 'wifi',
+                          'pekeng_mensahe', 'link', 'patalastas', 'otp']
+          && request.resource.data.keys().hasOnly(
+               ['lastStep', 'completed', 'practiceScore', 'practiceTotal', 'updatedAt'])
+          && request.resource.data.lastStep is int
+          && request.resource.data.lastStep >= 0
+          && request.resource.data.lastStep < 50
+          && request.resource.data.completed is bool
+          && (!('practiceScore' in request.resource.data)
+              || (request.resource.data.practiceScore is int
+                  && request.resource.data.practiceScore >= 0
+                  && request.resource.data.practiceScore <= 50))
+          && (!('practiceTotal' in request.resource.data)
+              || (request.resource.data.practiceTotal is int
+                  && request.resource.data.practiceTotal >= 1
+                  && request.resource.data.practiceTotal <= 50))
+          && request.resource.data.updatedAt is string
+          && request.resource.data.updatedAt.size() <= 40;
+      }
+    }
+
+    // usernames/{sha256(lowercase name)}: { uid, email }
+    // Looked up before signing in, so a single entry can be read by anyone
+    // who already knows the name. Listing all entries is not allowed.
+    match /usernames/{key} {
+      allow get: if true;
+      allow list: if false;
+      allow create: if request.auth != null
+        && key.size() == 64
+        && request.resource.data.keys().hasOnly(['uid', 'email'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.email is string
+        && request.resource.data.email.size() <= 100;
+      allow update: if false;
+      allow delete: if request.auth != null && resource.data.uid == request.auth.uid;
+    }
+
+    // Everything else is closed.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
